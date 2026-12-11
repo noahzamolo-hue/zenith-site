@@ -45,6 +45,28 @@ async function postToGHL(url: string, payload: object): Promise<boolean> {
   return false
 }
 
+const ATTRIBUTION_KEYS = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'gclid',
+  'referrer',
+  'landing_page',
+] as const
+
+function attribution(v: unknown): Record<string, string> {
+  const out: Record<string, string> = {}
+  if (!v || typeof v !== 'object') return out
+  const src = v as Record<string, unknown>
+  for (const k of ATTRIBUTION_KEYS) {
+    const val = str(src[k], 500)
+    if (val) out[k] = val
+  }
+  return out
+}
+
 export async function POST(request: Request) {
   let body: Body
   try {
@@ -94,6 +116,9 @@ export async function POST(request: Request) {
     preferred_walkthrough_time: str(body.preferredTime, 60),
     form_source: str(body.source, 120),
     page_url: str(body.page_url, 500),
+
+    // Where the visitor first came from (map these to GHL contact fields)
+    ...attribution(body.attribution),
   }
 
   const url = process.env.GHL_INBOUND_WEBHOOK_URL || LEGACY_WEBHOOK

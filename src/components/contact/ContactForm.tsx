@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { business } from "@/lib/business";
+import { captureAttribution, readAttribution } from "@/lib/attribution";
 
 type FormState = {
   name: string;
@@ -61,6 +62,7 @@ export default function ContactForm({ source = "contact-page", compact = false }
     setSending(true);
     setFailed(false);
 
+    captureAttribution(); // in case the form is on the first page viewed
     let ok = false;
     try {
       const res = await fetch("/api/enquiry", {
@@ -78,6 +80,7 @@ export default function ContactForm({ source = "contact-page", compact = false }
           page_url: window.location.href,
           started_at: startedAt.current,
           company_website: honeypot,
+          attribution: readAttribution(),
         }),
       });
       ok = res.ok;
