@@ -67,6 +67,12 @@ function attribution(v: unknown): Record<string, string> {
   return out
 }
 
+// GHL stores the Google Ads click id under click_id_gclid. Send it under
+// both keys so the older gclid mapping keeps working too.
+function withClickId(a: Record<string, string>): Record<string, string> {
+  return a.gclid ? { ...a, click_id_gclid: a.gclid } : a
+}
+
 export async function POST(request: Request) {
   let body: Body
   try {
@@ -112,6 +118,9 @@ export async function POST(request: Request) {
     // Lets GHL tell web leads apart from cold email replies
     lead_type: 'website_inbound',
     tags: ['website-inbound', 'walkthrough-request'],
+    // GHL dropdown fields: values must match GHL exactly
+    lead_direction: 'Inbound',
+    lead_channel: 'Website form',
 
     // Qualifying answers (map these to GHL custom fields)
     site_type: str(body.siteType, 60),
@@ -124,7 +133,7 @@ export async function POST(request: Request) {
     page_url: str(body.page_url, 500),
 
     // Where the visitor first came from (map these to GHL contact fields)
-    ...attribution(body.attribution),
+    ...withClickId(attribution(body.attribution)),
   }
 
   const url = process.env.GHL_INBOUND_WEBHOOK_URL || LEGACY_WEBHOOK
