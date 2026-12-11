@@ -6,7 +6,8 @@ import StarGlow from "@/components/ui/StarGlow";
 import { locations } from "@/lib/locations";
 
 const navLinks = [
-  { label: "Services", href: "/services" },
+  { label: "Medical Cleaning", href: "/services" },
+  { label: "Commercial Cleaning", href: "/commercial-cleaning" },
   { label: "About", href: "/about" },
   { label: "Guides", href: "/guides" },
   { label: "Contact", href: "/contact" },

@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { clinicTypes } from '@/lib/clinicTypes'
 import { locations } from '@/lib/locations'
 import { guides } from '@/lib/guides'
+import { commercialVerticals } from '@/lib/commercialVerticals'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://zenithfacilitymanagement.com.au'
@@ -28,10 +29,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
+  const commercialPages = commercialVerticals.map(v => ({
+    url: `${base}/commercial-cleaning/${v.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.85,
+  }))
+
   return [
     { url: base, lastModified: now, changeFrequency: 'monthly', priority: 1.0 },
     { url: `${base}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     ...clinicPages,
+    { url: `${base}/commercial-cleaning`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    ...commercialPages,
     ...locationPages,
     { url: `${base}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.75 },
     ...guidePages,

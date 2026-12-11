@@ -10,7 +10,8 @@ import StarGlow from "@/components/ui/StarGlow";
 import { business } from "@/lib/business";
 
 const navLinks = [
-  { label: "Services", href: "/services" },
+  { label: "Medical", href: "/services" },
+  { label: "Commercial", href: "/commercial-cleaning" },
   { label: "About", href: "/about" },
   { label: "Guides", href: "/guides" },
   { label: "Get an Estimate", href: "/estimate" },
