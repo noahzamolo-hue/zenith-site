@@ -63,16 +63,16 @@ export default function Hero() {
             <div className="h-px w-8" style={{ backgroundColor: "#2A7FBC" }} />
           </motion.div>
 
-          {/* H1 */}
-          <motion.h1
-            variants={item}
+          {/* H1: plain element, visible on first paint so it can count as the
+              page's largest element without waiting for the animation. */}
+          <h1
             className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-bold leading-[1.06] tracking-tight mb-7"
             style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
           >
-            Clinical-grade cleaning for
+            Medical clinic cleaning in
             <br />
-            <span style={{ color: "#2A7FBC" }}>Adelaide&apos;s</span> healthcare sector
-          </motion.h1>
+            <span style={{ color: "#2A7FBC" }}>Adelaide</span>, built for accreditation
+          </h1>
 
           {/* Supporting copy */}
           <motion.p
