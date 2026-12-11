@@ -8,6 +8,21 @@ import EnquirySection from '@/components/contact/EnquirySection'
 import SocialProof from '@/components/home/SocialProof'
 import ServiceFAQ, { serviceFaqs } from '@/components/services/ServiceFAQ'
 
+// Pre-selects the form's "Type of site" on each service page.
+const SITE_TYPE_BY_SERVICE: Record<string, string> = {
+  'gp-practice': 'GP practice',
+  'medical-centre': 'Medical centre',
+  'specialist-clinic': 'Specialist clinic',
+  'allied-health': 'Allied health',
+  'dental-clinic': 'Dental clinic',
+  'day-surgery': 'Day surgery',
+  pathology: 'Pathology or radiology',
+  radiology: 'Pathology or radiology',
+  'aged-care': 'Aged care',
+  pharmacy: 'Pharmacy',
+  veterinary: 'Veterinary clinic',
+}
+
 interface Props {
   params: Promise<{ slug: string }>
 }
@@ -260,6 +275,7 @@ export default async function ClinicTypePage({ params }: Props) {
         heading="Book your free walkthrough"
         intro={`${clinic.cta}. No cost, no obligation: we walk every room and give you a written compliance report whether or not you become a client.`}
         source={`service-${slug}`}
+        defaultSiteType={SITE_TYPE_BY_SERVICE[slug]}
       />
 
       {/* Other clinic types */}

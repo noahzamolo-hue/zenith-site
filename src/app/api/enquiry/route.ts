@@ -113,6 +113,10 @@ export async function POST(request: Request) {
     lead_type: 'website_inbound',
     tags: ['website-inbound', 'walkthrough-request'],
 
+    // Qualifying answers (map these to GHL custom fields)
+    site_type: str(body.siteType, 60),
+    suburb: str(body.suburb, 80),
+    cleaning_frequency: str(body.frequency, 60),
     preferred_walkthrough_time: str(body.preferredTime, 60),
     form_source: str(body.source, 120),
     page_url: str(body.page_url, 500),

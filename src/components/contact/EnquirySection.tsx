@@ -10,10 +10,14 @@ export default function EnquirySection({
   heading,
   intro,
   source,
+  defaultSiteType,
+  defaultSuburb,
 }: {
   heading: string
   intro: string
   source: string
+  defaultSiteType?: string
+  defaultSuburb?: string
 }) {
   return (
     <section id="enquire" className="py-20 scroll-mt-24" style={{ backgroundColor: '#ffffff' }}>
@@ -56,7 +60,12 @@ export default function EnquirySection({
           className="md:col-span-3 rounded-2xl p-6 md:p-8"
           style={{ backgroundColor: '#F7F9FC', border: '1px solid rgba(13,31,60,0.07)' }}
         >
-          <ContactForm source={source} compact />
+          <ContactForm
+            source={source}
+            compact
+            defaultSiteType={defaultSiteType}
+            defaultSuburb={defaultSuburb}
+          />
         </div>
       </div>
     </section>

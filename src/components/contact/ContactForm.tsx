@@ -5,12 +5,16 @@ import { Send } from "lucide-react";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { business } from "@/lib/business";
 import { captureAttribution, readAttribution } from "@/lib/attribution";
+import { locations } from "@/lib/locations";
 
 type FormState = {
   name: string;
   practice: string;
   email: string;
   phone: string;
+  siteType: string;
+  suburb: string;
+  frequency: string;
   preferredTime: string;
   message: string;
 };
@@ -20,9 +24,42 @@ const initialState: FormState = {
   practice: "",
   email: "",
   phone: "",
+  siteType: "",
+  suburb: "",
+  frequency: "",
   preferredTime: "",
   message: "",
 };
+
+// Medical first, then the other kinds of site Zenith quotes for.
+export const SITE_TYPES = [
+  "GP practice",
+  "Medical centre",
+  "Specialist clinic",
+  "Allied health",
+  "Dental clinic",
+  "Day surgery",
+  "Pathology or radiology",
+  "Aged care",
+  "Pharmacy",
+  "Veterinary clinic",
+  "Office",
+  "Childcare or school",
+  "Gym or fitness",
+  "Warehouse or industrial",
+  "Retail",
+  "Strata or body corporate",
+  "Other",
+];
+
+const FREQUENCIES = [
+  "Daily",
+  "3 to 4 times a week",
+  "1 to 2 times a week",
+  "Fortnightly",
+  "One-off clean",
+  "Not sure yet",
+];
 
 const TIME_OPTIONS = [
   "Weekday morning",
@@ -37,10 +74,23 @@ type Props = {
   source?: string;
   /** Shorter form for service and suburb pages: no message box. */
   compact?: boolean;
+  /** Pre-selects the site type, e.g. on a service page. Must match SITE_TYPES. */
+  defaultSiteType?: string;
+  /** Pre-fills the suburb, e.g. on a suburb page. */
+  defaultSuburb?: string;
 };
 
-export default function ContactForm({ source = "contact-page", compact = false }: Props) {
-  const [form, setForm] = useState<FormState>(initialState);
+export default function ContactForm({
+  source = "contact-page",
+  compact = false,
+  defaultSiteType = "",
+  defaultSuburb = "",
+}: Props) {
+  const [form, setForm] = useState<FormState>({
+    ...initialState,
+    siteType: SITE_TYPES.includes(defaultSiteType) ? defaultSiteType : "",
+    suburb: defaultSuburb,
+  });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -72,6 +122,9 @@ export default function ContactForm({ source = "contact-page", compact = false }
           ...form,
           message: [
             form.message,
+            form.siteType && `Site type: ${form.siteType}`,
+            form.suburb && `Suburb: ${form.suburb}`,
+            form.frequency && `How often: ${form.frequency}`,
             form.preferredTime && `Preferred walkthrough time: ${form.preferredTime}`,
           ]
             .filter(Boolean)
@@ -194,7 +247,7 @@ export default function ContactForm({ source = "contact-page", compact = false }
         </div>
         <div>
           <label htmlFor={`practice-${source}`} style={labelStyle}>
-            Practice Name
+            Practice or Business Name
           </label>
           <input
             id={`practice-${source}`}
@@ -248,28 +301,101 @@ export default function ContactForm({ source = "contact-page", compact = false }
         </div>
       </div>
 
-      {/* Preferred walkthrough time */}
-      <div>
-        <label htmlFor={`preferredTime-${source}`} style={labelStyle}>
-          Best time for a walkthrough{" "}
-          <span style={{ color: "#6B7A8D", fontWeight: 400 }}>(optional)</span>
-        </label>
-        <select
-          id={`preferredTime-${source}`}
-          name="preferredTime"
-          value={form.preferredTime}
-          onChange={handleChange}
-          onFocus={() => setFocused("preferredTime")}
-          onBlur={() => setFocused(null)}
-          style={fieldStyle("preferredTime")}
-        >
-          <option value="">Choose a time</option>
-          {TIME_OPTIONS.map((t) => (
-            <option key={t} value={t}>
-              {t}
-            </option>
-          ))}
-        </select>
+      {/* Row: Site type + Suburb */}
+      <div className="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor={`siteType-${source}`} style={labelStyle}>
+            Type of Site
+          </label>
+          <select
+            id={`siteType-${source}`}
+            name="siteType"
+            required
+            value={form.siteType}
+            onChange={handleChange}
+            onFocus={() => setFocused("siteType")}
+            onBlur={() => setFocused(null)}
+            style={fieldStyle("siteType")}
+          >
+            <option value="">Choose one</option>
+            {SITE_TYPES.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor={`suburb-${source}`} style={labelStyle}>
+            Suburb
+          </label>
+          <input
+            id={`suburb-${source}`}
+            name="suburb"
+            type="text"
+            required
+            list={`suburbs-${source}`}
+            placeholder="e.g. Norwood"
+            value={form.suburb}
+            onChange={handleChange}
+            onFocus={() => setFocused("suburb")}
+            onBlur={() => setFocused(null)}
+            style={fieldStyle("suburb")}
+          />
+          <datalist id={`suburbs-${source}`}>
+            {locations.map((l) => (
+              <option key={l.slug} value={l.suburb} />
+            ))}
+          </datalist>
+        </div>
+      </div>
+
+      {/* Row: Frequency + Preferred walkthrough time */}
+      <div className="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor={`frequency-${source}`} style={labelStyle}>
+            How Often{" "}
+            <span style={{ color: "#6B7A8D", fontWeight: 400 }}>(optional)</span>
+          </label>
+          <select
+            id={`frequency-${source}`}
+            name="frequency"
+            value={form.frequency}
+            onChange={handleChange}
+            onFocus={() => setFocused("frequency")}
+            onBlur={() => setFocused(null)}
+            style={fieldStyle("frequency")}
+          >
+            <option value="">Choose one</option>
+            {FREQUENCIES.map((f) => (
+              <option key={f} value={f}>
+                {f}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor={`preferredTime-${source}`} style={labelStyle}>
+            Best Time to Visit{" "}
+            <span style={{ color: "#6B7A8D", fontWeight: 400 }}>(optional)</span>
+          </label>
+          <select
+            id={`preferredTime-${source}`}
+            name="preferredTime"
+            value={form.preferredTime}
+            onChange={handleChange}
+            onFocus={() => setFocused("preferredTime")}
+            onBlur={() => setFocused(null)}
+            style={fieldStyle("preferredTime")}
+          >
+            <option value="">Choose a time</option>
+            {TIME_OPTIONS.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {/* Message */}

@@ -199,6 +199,7 @@ export default async function LocationPage({ params }: Props) {
         heading={`Practice in ${loc.suburb}? Let's walk your site.`}
         intro="Book a free RACGP GP4.1 compliance walkthrough. We assess every room, hand you a written gap report, and you decide what happens next. No cost, no obligation."
         source={`location-${slug}`}
+        defaultSuburb={loc.suburb}
       />
 
       {/* Nearby areas */}
