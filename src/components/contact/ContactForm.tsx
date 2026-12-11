@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { business } from "@/lib/business";
@@ -96,7 +96,10 @@ export default function ContactForm({
   const [failed, setFailed] = useState(false);
   // For the spam check: when the form was first shown, and a hidden
   // field people never see but bots fill in.
-  const startedAt = useRef(Date.now());
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
   const [honeypot, setHoneypot] = useState("");
   const [focused, setFocused] = useState<string | null>(null);
 
