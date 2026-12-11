@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display, DM_Sans, DM_Mono } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
+import { business, sameAs, BUSINESS_ID, SITE_URL } from "@/lib/business";
+import { locations } from "@/lib/locations";
 
 const inter = Inter({ subsets: ["latin"] });
 const playfair = Playfair_Display({
@@ -44,19 +46,26 @@ export default function RootLayout({
 }) {
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Zenith Facility Management",
-    legalName: "Zenith Facilities Group Pty Ltd",
-    taxID: "42 699 854 227",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": BUSINESS_ID,
+    name: business.name,
+    legalName: business.legalName,
+    taxID: business.abn,
+    logo: business.logo,
+    image: business.image,
+    ...(sameAs.length ? { sameAs } : {}),
     description:
       "RACGP GP4.1 compliant medical and clinical cleaning for Adelaide GP practices, specialist clinics, allied health, day surgeries, dental clinics, pathology centres, radiology centres, and medical centres.",
-    url: "https://zenithfacilitymanagement.com.au",
-    telephone: "+61412496758",
-    email: "noah@zenithfacilitymanagement.com.au",
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: "Adelaide, South Australia",
-    },
+    url: SITE_URL,
+    telephone: business.phone,
+    email: business.email,
+    areaServed: [
+      { "@type": "City", name: "Adelaide" },
+      ...locations.map((l) => ({
+        "@type": "Place",
+        name: `${l.suburb}, South Australia`,
+      })),
+    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Adelaide",

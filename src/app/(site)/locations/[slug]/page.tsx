@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowRight, ArrowLeft, MapPin, Check } from 'lucide-react'
 import { locations, getLocationBySlug } from '@/lib/locations'
 import { clinicTypes } from '@/lib/clinicTypes'
+import { BUSINESS_ID, SITE_URL } from '@/lib/business'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -52,11 +53,22 @@ export default async function LocationPage({ params }: Props) {
     ],
   }
 
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Medical Cleaning in ${loc.suburb}`,
+    serviceType: 'Medical clinic cleaning',
+    description: loc.metaDescription,
+    url: `${SITE_URL}/locations/${slug}`,
+    provider: { '@id': BUSINESS_ID },
+    areaServed: { '@type': 'Place', name: `${loc.suburb}, South Australia` },
+  }
+
   return (
     <div style={{ backgroundColor: '#F7F9FC' }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, serviceSchema]) }}
       />
       {/* Hero */}
       <section

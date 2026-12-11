@@ -1,0 +1,29 @@
+/* ─────────────────────────────────────────────────────────────
+   BUSINESS DETAILS — one place for the facts Google and clients
+   see. Used by the footer and the structured data (schema).
+   ───────────────────────────────────────────────────────────── */
+
+export const SITE_URL = 'https://zenithfacilitymanagement.com.au'
+
+export const business = {
+  name: 'Zenith Facility Management',
+  legalName: 'Zenith Facilities Group Pty Ltd',
+  abn: '42 699 854 227',
+  phone: '+61412496758',
+  phoneDisplay: '0412 496 758',
+  email: 'noah@zenithfacilitymanagement.com.au',
+  logo: `${SITE_URL}/logo.png`,
+  image: `${SITE_URL}/adelaide-clinic.jpg`,
+
+  // TODO(Noah): paste the public Google Business Profile link (the
+  // "Share" link from Google Maps) and the LinkedIn company page.
+  // Empty strings are skipped, so nothing shows until these are set.
+  googleBusinessProfileUrl: '',
+  linkedInUrl: '',
+}
+
+/** Profiles that describe the same business, for schema sameAs. */
+export const sameAs = [business.googleBusinessProfileUrl, business.linkedInUrl].filter(Boolean)
+
+/** Stable id so every page's Service schema points at one business. */
+export const BUSINESS_ID = `${SITE_URL}/#business`

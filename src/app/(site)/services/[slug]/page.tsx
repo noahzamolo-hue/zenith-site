@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Check, ArrowLeft } from 'lucide-react'
 import { clinicTypes, getClinicBySlug } from '@/lib/clinicTypes'
+import { BUSINESS_ID, SITE_URL } from '@/lib/business'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -42,11 +43,22 @@ export default async function ClinicTypePage({ params }: Props) {
     ],
   }
 
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: clinic.name,
+    serviceType: clinic.name.replace(/ Adelaide$/, ''),
+    description: clinic.metaDescription,
+    url: `${SITE_URL}/services/${slug}`,
+    provider: { '@id': BUSINESS_ID },
+    areaServed: { '@type': 'City', name: 'Adelaide' },
+  }
+
   return (
     <div style={{ backgroundColor: '#F7F9FC' }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, serviceSchema]) }}
       />
       {/* Hero */}
       <section
