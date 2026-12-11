@@ -227,7 +227,21 @@ export default async function LocationPage({ params }: Props) {
             Also servicing near {loc.suburb}
           </p>
           <p className="text-sm mb-6" style={{ color: '#9CA3AF' }}>
-            {loc.nearbyAreas.join(' · ')}
+            {loc.nearbyAreas.map((area, i) => {
+              const match = locations.find(l => l.suburb === area)
+              return (
+                <span key={area}>
+                  {i > 0 && ' · '}
+                  {match ? (
+                    <Link href={`/locations/${match.slug}`} className="underline hover:text-[#2A7FBC]">
+                      {area}
+                    </Link>
+                  ) : (
+                    area
+                  )}
+                </span>
+              )
+            })}
           </p>
           <div className="flex flex-wrap gap-3">
             {locations
