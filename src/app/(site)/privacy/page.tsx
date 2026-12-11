@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     heading: 'Who we are',
-    content: `Zenith Facility Management (ABN 55 839 625 234) is an Adelaide-based commercial cleaning company specialising in RACGP-compliant medical and clinical cleaning. We operate at zenithfacilitymanagement.com.au and can be contacted at noah@zenithfacilitymanagement.com.au or 0412 496 758.`,
+    content: `Zenith Facility Management (Zenith Facilities Group Pty Ltd, ABN 42 699 854 227) is an Adelaide-based commercial cleaning company specialising in RACGP-compliant medical and clinical cleaning. We operate at zenithfacilitymanagement.com.au and can be contacted at noah@zenithfacilitymanagement.com.au or 0412 496 758.`,
   },
   {
     heading: 'What information we collect',
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="text-white/50 mt-4 text-base">
-            Zenith Facility Management — ABN 55 839 625 234
+            Zenith Facilities Group Pty Ltd — ABN 42 699 854 227
           </p>
         </div>
       </section>

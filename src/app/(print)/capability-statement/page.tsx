@@ -74,7 +74,7 @@ export default function CapabilityStatementPage() {
             <Image src="/logo.png" alt="Zenith Facility Management" width={72} height={79} className="cover-logo" />
           </div>
           <div className="cover-header-text">
-            <p className="cover-abn">ABN 55 839 625 234</p>
+            <p className="cover-abn">Zenith Facilities Group Pty Ltd · ABN 42 699 854 227</p>
           </div>
         </div>
 

@@ -46,6 +46,8 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: "Zenith Facility Management",
+    legalName: "Zenith Facilities Group Pty Ltd",
+    taxID: "42 699 854 227",
     description:
       "RACGP GP4.1 compliant medical and clinical cleaning for Adelaide GP practices, specialist clinics, allied health, day surgeries, dental clinics, pathology centres, radiology centres, and medical centres.",
     url: "https://zenithfacilitymanagement.com.au",
