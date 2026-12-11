@@ -6,6 +6,7 @@ import { clinicTypes, getClinicBySlug } from '@/lib/clinicTypes'
 import { BUSINESS_ID, SITE_URL } from '@/lib/business'
 import EnquirySection from '@/components/contact/EnquirySection'
 import SocialProof from '@/components/home/SocialProof'
+import ServiceFAQ, { serviceFaqs } from '@/components/services/ServiceFAQ'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -56,11 +57,21 @@ export default async function ClinicTypePage({ params }: Props) {
     areaServed: { '@type': 'City', name: 'Adelaide' },
   }
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: serviceFaqs.map(f => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  }
+
   return (
     <div style={{ backgroundColor: '#F7F9FC' }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, serviceSchema]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, serviceSchema, faqSchema]) }}
       />
       {/* Hero */}
       <section
@@ -237,6 +248,9 @@ export default async function ClinicTypePage({ params }: Props) {
           </p>
         </div>
       </section>
+
+      {/* Answered questions */}
+      <ServiceFAQ heading={`${clinic.shortName}: common questions`} />
 
       {/* Testimonials: hidden until real quotes are added */}
       <SocialProof clinicType={slug} />
