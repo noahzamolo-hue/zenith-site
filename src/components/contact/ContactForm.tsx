@@ -78,6 +78,8 @@ type Props = {
   defaultSiteType?: string;
   /** Pre-fills the suburb, e.g. on a suburb page. */
   defaultSuburb?: string;
+  /** One field per row, for narrow spots like the hero card. */
+  narrow?: boolean;
 };
 
 export default function ContactForm({
@@ -85,7 +87,9 @@ export default function ContactForm({
   compact = false,
   defaultSiteType = "",
   defaultSuburb = "",
+  narrow = false,
 }: Props) {
+  const rowClass = narrow ? "grid gap-4" : "grid sm:grid-cols-2 gap-5";
   const [form, setForm] = useState<FormState>({
     ...initialState,
     siteType: SITE_TYPES.includes(defaultSiteType) ? defaultSiteType : "",
@@ -228,9 +232,9 @@ export default function ContactForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className={narrow ? "space-y-4" : "space-y-5"}>
       {/* Row: Name + Practice */}
-      <div className="grid sm:grid-cols-2 gap-5">
+      <div className={rowClass}>
         <div>
           <label htmlFor={`name-${source}`} style={labelStyle}>
             Your Name
@@ -268,7 +272,7 @@ export default function ContactForm({
       </div>
 
       {/* Row: Email + Phone */}
-      <div className="grid sm:grid-cols-2 gap-5">
+      <div className={rowClass}>
         <div>
           <label htmlFor={`email-${source}`} style={labelStyle}>
             Email Address
@@ -294,6 +298,7 @@ export default function ContactForm({
             id={`phone-${source}`}
             name="phone"
             type="tel"
+            required
             placeholder="(08) XXXX XXXX"
             value={form.phone}
             onChange={handleChange}
@@ -304,8 +309,59 @@ export default function ContactForm({
         </div>
       </div>
 
-      {/* Row: Site type + Suburb */}
-      <div className="grid sm:grid-cols-2 gap-5">
+      {/* Qualifying questions. The short form (compact) asks only type of
+          site and best time; suburb still goes through when a suburb page
+          pre-fills it. */}
+      {compact ? (
+        <div className={rowClass}>
+        <div>
+          <label htmlFor={`siteType-${source}`} style={labelStyle}>
+            Type of Site
+          </label>
+          <select
+            id={`siteType-${source}`}
+            name="siteType"
+            required
+            value={form.siteType}
+            onChange={handleChange}
+            onFocus={() => setFocused("siteType")}
+            onBlur={() => setFocused(null)}
+            style={fieldStyle("siteType")}
+          >
+            <option value="">Choose one</option>
+            {SITE_TYPES.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor={`preferredTime-${source}`} style={labelStyle}>
+            Best Time to Visit{" "}
+            <span style={{ color: "#6B7A8D", fontWeight: 400 }}>(optional)</span>
+          </label>
+          <select
+            id={`preferredTime-${source}`}
+            name="preferredTime"
+            value={form.preferredTime}
+            onChange={handleChange}
+            onFocus={() => setFocused("preferredTime")}
+            onBlur={() => setFocused(null)}
+            style={fieldStyle("preferredTime")}
+          >
+            <option value="">Choose a time</option>
+            {TIME_OPTIONS.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </div>
+        </div>
+      ) : (
+        <>
+          <div className={rowClass}>
         <div>
           <label htmlFor={`siteType-${source}`} style={labelStyle}>
             Type of Site
@@ -351,10 +407,8 @@ export default function ContactForm({
             ))}
           </datalist>
         </div>
-      </div>
-
-      {/* Row: Frequency + Preferred walkthrough time */}
-      <div className="grid sm:grid-cols-2 gap-5">
+          </div>
+          <div className={rowClass}>
         <div>
           <label htmlFor={`frequency-${source}`} style={labelStyle}>
             How Often{" "}
@@ -399,7 +453,9 @@ export default function ContactForm({
             ))}
           </select>
         </div>
-      </div>
+          </div>
+        </>
+      )}
 
       {/* Message */}
       {!compact && (
@@ -457,7 +513,7 @@ export default function ContactForm({
         className="w-full flex items-center justify-center gap-2.5 text-white font-semibold py-4 rounded-xl text-base tracking-wide transition-all duration-200 hover:opacity-90 active:scale-98"
         style={{ backgroundColor: "#2A7FBC" }}
       >
-        {sending ? "Sending..." : "Book Free RACGP Walkthrough"}
+        {sending ? "Sending..." : "Book my free walkthrough"}
         <Send size={16} />
       </button>
 

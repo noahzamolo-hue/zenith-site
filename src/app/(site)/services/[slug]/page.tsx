@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Check, ArrowLeft } from 'lucide-react'
+import { Check, ArrowLeft } from 'lucide-react'
 import { clinicTypes, getClinicBySlug } from '@/lib/clinicTypes'
 import { BUSINESS_ID, SITE_URL } from '@/lib/business'
 import EnquirySection from '@/components/contact/EnquirySection'
+import HeroFormCard from '@/components/contact/HeroFormCard'
 import SocialProof from '@/components/home/SocialProof'
 import ServiceFAQ, { serviceFaqs } from '@/components/services/ServiceFAQ'
 
@@ -93,7 +94,8 @@ export default async function ClinicTypePage({ params }: Props) {
         className="pt-36 pb-20"
         style={{ backgroundColor: '#0D1F3C', borderBottom: '1px solid rgba(255,255,255,0.06)' }}
       >
-        <div className="max-w-4xl mx-auto px-6 lg:px-10">
+        <div className="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-[1fr_400px] gap-12 items-start">
+          <div>
           <Link
             href="/services"
             className="inline-flex items-center gap-2 text-white/40 hover:text-white/70 text-sm mb-8 transition-colors"
@@ -116,14 +118,11 @@ export default async function ClinicTypePage({ params }: Props) {
           <p className="text-white/55 text-lg max-w-2xl leading-relaxed">
             {clinic.subheadline}
           </p>
-          <a
-            href="#enquire"
-            className="inline-flex items-center gap-2.5 text-white font-semibold px-7 py-3.5 rounded-lg text-base tracking-wide mt-8 transition-all duration-200 hover:opacity-90"
-            style={{ backgroundColor: '#2A7FBC' }}
-          >
-            Book Free Walkthrough
-            <ArrowRight size={17} />
-          </a>
+          </div>
+          <HeroFormCard
+            source={`service-${slug}-top`}
+            defaultSiteType={SITE_TYPE_BY_SERVICE[slug]}
+          />
         </div>
       </section>
 
