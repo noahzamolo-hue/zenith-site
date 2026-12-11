@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft, MapPin, Check } from 'lucide-react'
 import { locations, getLocationBySlug } from '@/lib/locations'
+import { getLocationDetail } from '@/lib/locationDetails'
 import { clinicTypes } from '@/lib/clinicTypes'
 import { BUSINESS_ID, SITE_URL } from '@/lib/business'
 import EnquirySection from '@/components/contact/EnquirySection'
@@ -45,6 +46,7 @@ export default async function LocationPage({ params }: Props) {
   const { slug } = await params
   const loc = getLocationBySlug(slug)
   if (!loc) notFound()
+  const detail = getLocationDetail(slug)
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -66,11 +68,25 @@ export default async function LocationPage({ params }: Props) {
     areaServed: { '@type': 'Place', name: `${loc.suburb}, South Australia` },
   }
 
+  const faqSchema = detail?.faqs.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: detail.faqs.map(f => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      }
+    : null
+
   return (
     <div style={{ backgroundColor: '#F7F9FC' }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, serviceSchema]) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema ? [breadcrumbSchema, serviceSchema, faqSchema] : [breadcrumbSchema, serviceSchema]),
+        }}
       />
       {/* Hero */}
       <section
@@ -162,8 +178,45 @@ export default async function LocationPage({ params }: Props) {
         </div>
       </section>
 
+      {/* Local healthcare and access */}
+      {detail && (
+        <section className="py-20" style={{ backgroundColor: '#F7F9FC' }}>
+          <div className="max-w-4xl mx-auto px-6 lg:px-10 grid md:grid-cols-[1fr_300px] gap-14 items-start">
+            <div>
+              <h2
+                className="text-2xl md:text-3xl font-bold mb-6"
+                style={{ color: '#0D1F3C', fontFamily: 'var(--font-playfair), Georgia, serif' }}
+              >
+                Healthcare in {loc.suburb}
+              </h2>
+              <div className="space-y-5">
+                {detail.healthcare.map(para => (
+                  <p key={para.slice(0, 40)} className="text-base leading-relaxed" style={{ color: '#4A5568' }}>
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </div>
+            <div
+              className="rounded-2xl p-7"
+              style={{ backgroundColor: '#ffffff', border: '1px solid rgba(13,31,60,0.07)' }}
+            >
+              <p
+                className="text-xs font-bold tracking-[0.22em] uppercase mb-4"
+                style={{ color: '#2A7FBC' }}
+              >
+                Travel and access
+              </p>
+              <p className="text-sm leading-relaxed" style={{ color: '#4A5568' }}>
+                {detail.access}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Clinic types we service here */}
-      <section className="py-16" style={{ backgroundColor: '#F7F9FC' }}>
+      <section className="py-16" style={{ backgroundColor: '#F7F9FC', borderTop: '1px solid rgba(13,31,60,0.06)' }}>
         <div className="max-w-4xl mx-auto px-6 lg:px-10">
           <h2
             className="text-2xl md:text-3xl font-bold mb-3"
@@ -192,6 +245,32 @@ export default async function LocationPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* Local FAQs */}
+      {detail && detail.faqs.length > 0 && (
+        <section className="py-20" style={{ backgroundColor: '#ffffff' }}>
+          <div className="max-w-3xl mx-auto px-6 lg:px-10">
+            <h2
+              className="text-2xl md:text-3xl font-bold mb-8"
+              style={{ color: '#0D1F3C', fontFamily: 'var(--font-playfair), Georgia, serif' }}
+            >
+              {loc.suburb} medical cleaning questions
+            </h2>
+            <div className="divide-y" style={{ borderColor: 'rgba(13,31,60,0.08)' }}>
+              {detail.faqs.map(f => (
+                <div key={f.question} className="py-5">
+                  <h3 className="text-base font-semibold mb-2" style={{ color: '#0D1F3C' }}>
+                    {f.question}
+                  </h3>
+                  <p className="text-sm leading-relaxed" style={{ color: '#4A5568' }}>
+                    {f.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Enquiry form on the page */}
       <EnquirySection
