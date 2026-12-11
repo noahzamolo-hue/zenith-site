@@ -6,7 +6,6 @@ import { clinicTypes, getClinicBySlug } from '@/lib/clinicTypes'
 import { BUSINESS_ID, SITE_URL } from '@/lib/business'
 import EnquirySection from '@/components/contact/EnquirySection'
 import HeroFormCard from '@/components/contact/HeroFormCard'
-import SocialProof from '@/components/home/SocialProof'
 import ServiceFAQ, { serviceFaqs } from '@/components/services/ServiceFAQ'
 
 // Pre-selects the form's "Type of site" on each service page.
@@ -265,9 +264,6 @@ export default async function ClinicTypePage({ params }: Props) {
 
       {/* Answered questions */}
       <ServiceFAQ heading={`${clinic.shortName}: common questions`} />
-
-      {/* Testimonials: hidden until real quotes are added */}
-      <SocialProof clinicType={slug} />
 
       {/* Enquiry form on the page */}
       <EnquirySection
