@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Mail, Phone, Lock, Star } from "lucide-react";
+import { MapPin, Mail, Phone, Lock } from "lucide-react";
 import { business } from "@/lib/business";
 import StarGlow from "@/components/ui/StarGlow";
 import { locations } from "@/lib/locations";
@@ -120,14 +120,14 @@ export default function Footer() {
             </li>
             {business.googleBusinessProfileUrl && (
               <li className="flex gap-3 items-center">
-                <Star size={14} className="shrink-0" style={{ color: "#2A7FBC" }} />
+                <MapPin size={14} className="shrink-0" style={{ color: "#2A7FBC" }} />
                 <a
                   href={business.googleBusinessProfileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white/55 hover:text-white text-sm transition-colors"
                 >
-                  Find us on Google
+                  Zenith on Google Maps
                 </a>
               </li>
             )}
