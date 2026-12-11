@@ -20,6 +20,11 @@ export const business = {
   // Empty strings are skipped, so nothing shows until these are set.
   googleBusinessProfileUrl: '',
   linkedInUrl: '',
+
+  // TODO(Noah): the GHL booking calendar link for walkthroughs (the
+  // calendar's "booking link" or widget URL). When set, people who send
+  // the form can pick their walkthrough time straight away.
+  walkthroughBookingUrl: '',
 }
 
 /** Profiles that describe the same business, for schema sameAs. */

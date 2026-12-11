@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowRight, Check, ArrowLeft } from 'lucide-react'
 import { clinicTypes, getClinicBySlug } from '@/lib/clinicTypes'
 import { BUSINESS_ID, SITE_URL } from '@/lib/business'
+import EnquirySection from '@/components/contact/EnquirySection'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -88,6 +89,14 @@ export default async function ClinicTypePage({ params }: Props) {
           <p className="text-white/55 text-lg max-w-2xl leading-relaxed">
             {clinic.subheadline}
           </p>
+          <a
+            href="#enquire"
+            className="inline-flex items-center gap-2.5 text-white font-semibold px-7 py-3.5 rounded-lg text-base tracking-wide mt-8 transition-all duration-200 hover:opacity-90"
+            style={{ backgroundColor: '#2A7FBC' }}
+          >
+            Book Free Walkthrough
+            <ArrowRight size={17} />
+          </a>
         </div>
       </section>
 
@@ -228,37 +237,12 @@ export default async function ClinicTypePage({ params }: Props) {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20" style={{ backgroundColor: '#ffffff' }}>
-        <div className="max-w-2xl mx-auto px-6 text-center">
-          <h2
-            className="text-3xl font-bold mb-4"
-            style={{ color: '#0D1F3C', fontFamily: 'var(--font-playfair), Georgia, serif' }}
-          >
-            Ready to get started?
-          </h2>
-          <p className="text-base leading-relaxed mb-8" style={{ color: '#6B7A8D' }}>
-            {clinic.cta}. No cost, no obligation — we walk every room and give you a written compliance report whether or not you become a client.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2.5 text-white font-semibold px-8 py-4 rounded-lg text-base tracking-wide transition-all duration-200 hover:opacity-90"
-              style={{ backgroundColor: '#2A7FBC' }}
-            >
-              Book Free Walkthrough
-              <ArrowRight size={17} />
-            </Link>
-            <Link
-              href="/estimate"
-              className="inline-flex items-center justify-center gap-2.5 font-semibold px-8 py-4 rounded-lg text-base tracking-wide transition-all duration-200"
-              style={{ color: '#0D1F3C', border: '1.5px solid rgba(13,31,60,0.2)', backgroundColor: 'transparent' }}
-            >
-              Get a price estimate
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Enquiry form on the page */}
+      <EnquirySection
+        heading="Book your free walkthrough"
+        intro={`${clinic.cta}. No cost, no obligation: we walk every room and give you a written compliance report whether or not you become a client.`}
+        source={`service-${slug}`}
+      />
 
       {/* Other clinic types */}
       <section className="py-16" style={{ backgroundColor: '#F7F9FC', borderTop: '1px solid rgba(13,31,60,0.06)' }}>

@@ -5,6 +5,7 @@ import { ArrowRight, ArrowLeft, MapPin, Check } from 'lucide-react'
 import { locations, getLocationBySlug } from '@/lib/locations'
 import { clinicTypes } from '@/lib/clinicTypes'
 import { BUSINESS_ID, SITE_URL } from '@/lib/business'
+import EnquirySection from '@/components/contact/EnquirySection'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -99,6 +100,14 @@ export default async function LocationPage({ params }: Props) {
           <p className="text-white/55 text-lg max-w-2xl leading-relaxed">
             RACGP GP4.1 compliant cleaning for {loc.suburb} medical practices — documented, after-hours, and audit-ready.
           </p>
+          <a
+            href="#enquire"
+            className="inline-flex items-center gap-2.5 text-white font-semibold px-7 py-3.5 rounded-lg text-base tracking-wide mt-8 transition-all duration-200 hover:opacity-90"
+            style={{ backgroundColor: '#2A7FBC' }}
+          >
+            Book Free Walkthrough
+            <ArrowRight size={17} />
+          </a>
         </div>
       </section>
 
@@ -185,37 +194,12 @@ export default async function LocationPage({ params }: Props) {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20" style={{ backgroundColor: '#ffffff' }}>
-        <div className="max-w-2xl mx-auto px-6 text-center">
-          <h2
-            className="text-3xl font-bold mb-4"
-            style={{ color: '#0D1F3C', fontFamily: 'var(--font-playfair), Georgia, serif' }}
-          >
-            Practice in {loc.suburb}? Let&apos;s walk your site.
-          </h2>
-          <p className="text-base leading-relaxed mb-8" style={{ color: '#6B7A8D' }}>
-            Book a free RACGP GP4.1 compliance walkthrough — we assess every room, hand you a written gap report, and you decide what happens next. No cost, no obligation.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2.5 text-white font-semibold px-8 py-4 rounded-lg text-base tracking-wide transition-all duration-200 hover:opacity-90"
-              style={{ backgroundColor: '#2A7FBC' }}
-            >
-              Book Free Walkthrough
-              <ArrowRight size={17} />
-            </Link>
-            <Link
-              href="/estimate"
-              className="inline-flex items-center justify-center gap-2.5 font-semibold px-8 py-4 rounded-lg text-base tracking-wide transition-all duration-200"
-              style={{ color: '#0D1F3C', border: '1.5px solid rgba(13,31,60,0.2)' }}
-            >
-              Get a price estimate
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Enquiry form on the page */}
+      <EnquirySection
+        heading={`Practice in ${loc.suburb}? Let's walk your site.`}
+        intro="Book a free RACGP GP4.1 compliance walkthrough. We assess every room, hand you a written gap report, and you decide what happens next. No cost, no obligation."
+        source={`location-${slug}`}
+      />
 
       {/* Nearby areas */}
       <section className="py-16" style={{ backgroundColor: '#F7F9FC', borderTop: '1px solid rgba(13,31,60,0.06)' }}>

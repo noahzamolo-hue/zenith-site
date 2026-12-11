@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 import { sendGTMEvent } from "@next/third-parties/google";
+import { business } from "@/lib/business";
 
 type FormState = {
   name: string;
   practice: string;
   email: string;
   phone: string;
+  preferredTime: string;
   message: string;
 };
 
@@ -17,16 +19,32 @@ const initialState: FormState = {
   practice: "",
   email: "",
   phone: "",
+  preferredTime: "",
   message: "",
 };
 
-export default function ContactForm() {
+const TIME_OPTIONS = [
+  "Weekday morning",
+  "Weekday afternoon",
+  "Weekday after 5pm",
+  "Saturday",
+  "Any time",
+];
+
+type Props = {
+  /** Where the form sits, sent to GHL so you can see which page converts. */
+  source?: string;
+  /** Shorter form for service and suburb pages: no message box. */
+  compact?: boolean;
+};
+
+export default function ContactForm({ source = "contact-page", compact = false }: Props) {
   const [form, setForm] = useState<FormState>(initialState);
   const [submitted, setSubmitted] = useState(false);
   const [focused, setFocused] = useState<string | null>(null);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -49,7 +67,15 @@ export default function ContactForm() {
       phone: form.phone,
       step: 1,
       email_account: "",
-      message: form.message,
+      message: [
+        form.message,
+        form.preferredTime && `Preferred walkthrough time: ${form.preferredTime}`,
+      ]
+        .filter(Boolean)
+        .join("\n\n"),
+      preferred_walkthrough_time: form.preferredTime,
+      form_source: source,
+      page_url: typeof window !== "undefined" ? window.location.href : "",
     };
 
     try {
@@ -68,6 +94,7 @@ export default function ContactForm() {
     sendGTMEvent({
       event: "contact_form_submitted",
       form_type: "walkthrough_request",
+      form_source: source,
     });
     setSubmitted(true);
   };
@@ -123,9 +150,19 @@ export default function ContactForm() {
           className="text-sm leading-relaxed max-w-xs"
           style={{ color: "#6B7A8D" }}
         >
-          We&apos;ll be in touch within one business day to confirm your
-          walkthrough time.
+          {business.walkthroughBookingUrl
+            ? "Skip the back-and-forth: pick a walkthrough time that suits you below."
+            : "We'll be in touch within one business day to confirm your walkthrough time."}
         </p>
+        {business.walkthroughBookingUrl && (
+          <iframe
+            src={business.walkthroughBookingUrl}
+            title="Book your free compliance walkthrough"
+            className="w-full mt-6 rounded-xl"
+            style={{ minHeight: 640, border: "1px solid rgba(13,31,60,0.08)", backgroundColor: "white" }}
+            loading="lazy"
+          />
+        )}
       </div>
     );
   }
@@ -135,11 +172,11 @@ export default function ContactForm() {
       {/* Row: Name + Practice */}
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="name" style={labelStyle}>
+          <label htmlFor={`name-${source}`} style={labelStyle}>
             Your Name
           </label>
           <input
-            id="name"
+            id={`name-${source}`}
             name="name"
             type="text"
             required
@@ -152,11 +189,11 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="practice" style={labelStyle}>
+          <label htmlFor={`practice-${source}`} style={labelStyle}>
             Practice Name
           </label>
           <input
-            id="practice"
+            id={`practice-${source}`}
             name="practice"
             type="text"
             required
@@ -173,11 +210,11 @@ export default function ContactForm() {
       {/* Row: Email + Phone */}
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="email" style={labelStyle}>
+          <label htmlFor={`email-${source}`} style={labelStyle}>
             Email Address
           </label>
           <input
-            id="email"
+            id={`email-${source}`}
             name="email"
             type="email"
             required
@@ -190,11 +227,11 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="phone" style={labelStyle}>
+          <label htmlFor={`phone-${source}`} style={labelStyle}>
             Phone Number
           </label>
           <input
-            id="phone"
+            id={`phone-${source}`}
             name="phone"
             type="tel"
             placeholder="(08) XXXX XXXX"
@@ -207,14 +244,39 @@ export default function ContactForm() {
         </div>
       </div>
 
-      {/* Message */}
+      {/* Preferred walkthrough time */}
       <div>
-        <label htmlFor="message" style={labelStyle}>
+        <label htmlFor={`preferredTime-${source}`} style={labelStyle}>
+          Best time for a walkthrough{" "}
+          <span style={{ color: "#6B7A8D", fontWeight: 400 }}>(optional)</span>
+        </label>
+        <select
+          id={`preferredTime-${source}`}
+          name="preferredTime"
+          value={form.preferredTime}
+          onChange={handleChange}
+          onFocus={() => setFocused("preferredTime")}
+          onBlur={() => setFocused(null)}
+          style={fieldStyle("preferredTime")}
+        >
+          <option value="">Choose a time</option>
+          {TIME_OPTIONS.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Message */}
+      {!compact && (
+      <div>
+        <label htmlFor={`message-${source}`} style={labelStyle}>
           Message{" "}
           <span style={{ color: "#6B7A8D", fontWeight: 400 }}>(optional)</span>
         </label>
         <textarea
-          id="message"
+          id={`message-${source}`}
           name="message"
           rows={5}
           placeholder="Tell us about your practice — number of rooms, current cleaning setup, any specific concerns..."
@@ -229,6 +291,7 @@ export default function ContactForm() {
           }}
         />
       </div>
+      )}
 
       <button
         type="submit"
