@@ -9,6 +9,13 @@ export const business = {
   name: 'Zenith Facility Management',
   legalName: 'Zenith Facilities Group Pty Ltd',
   abn: '42 699 854 227',
+  // TODO(Noah): swap in the new GHL phone number once it's set up.
+  // This is the ONLY place the number lives: the header, footer, contact
+  // page, form, phone-screen call bar, privacy page, capability
+  // statement, FAQ and Google schema all read it from here.
+  // phone: international format for tel: links, e.g. '+618XXXXXXXX'
+  // phoneDisplay: how it's written on the page, e.g. '08 XXXX XXXX'
+  // Until then it stays on the current mobile so the call buttons work.
   phone: '+61412496758',
   phoneDisplay: '0412 496 758',
   email: 'noah@zenithfacilitymanagement.com.au',

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { business } from '@/lib/business'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     heading: 'Who we are',
-    content: `Zenith Facility Management (Zenith Facilities Group Pty Ltd, ABN 42 699 854 227) is an Adelaide-based commercial cleaning company specialising in RACGP-compliant medical and clinical cleaning. We operate at zenithfacilitymanagement.com.au and can be contacted at noah@zenithfacilitymanagement.com.au or 0412 496 758.`,
+    content: `Zenith Facility Management (Zenith Facilities Group Pty Ltd, ABN 42 699 854 227) is an Adelaide-based commercial cleaning company specialising in RACGP-compliant medical and clinical cleaning. We operate at zenithfacilitymanagement.com.au and can be contacted at noah@zenithfacilitymanagement.com.au or ${business.phoneDisplay}.`,
   },
   {
     heading: 'What information we collect',
@@ -53,7 +54,7 @@ These providers are required to handle your information in accordance with appli
   },
   {
     heading: 'Marketing communications',
-    content: `If you have submitted an enquiry or estimate request, we may contact you by email or phone with information relevant to your enquiry. Every email we send includes an unsubscribe link. You can also opt out at any time by emailing noah@zenithfacilitymanagement.com.au or calling 0412 496 758.
+    content: `If you have submitted an enquiry or estimate request, we may contact you by email or phone with information relevant to your enquiry. Every email we send includes an unsubscribe link. You can also opt out at any time by emailing noah@zenithfacilitymanagement.com.au or calling ${business.phoneDisplay}.
 
 We comply with the Australian Spam Act 2003.`,
   },
@@ -145,7 +146,7 @@ export default function PrivacyPage() {
                   noah@zenithfacilitymanagement.com.au
                 </a>
                 <br />
-                Phone: <a href="tel:+61412496758" style={{ color: '#2A7FBC' }}>0412 496 758</a>
+                Phone: <a href={`tel:${business.phone}`} style={{ color: '#2A7FBC' }}>{business.phoneDisplay}</a>
                 <br />
                 Zenith Facility Management, Adelaide SA
               </p>

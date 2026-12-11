@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { MapPin, Mail, Phone, Clock, CheckCircle, FileText } from "lucide-react";
 import Link from "next/link";
 import ContactForm from "@/components/contact/ContactForm";
+import { business } from "@/lib/business";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 10 },
@@ -154,7 +155,7 @@ export default function ContactPage() {
                   <li className="flex gap-3 items-center">
                     <Phone size={15} className="shrink-0" style={{ color: "#2A7FBC" }} />
                     <span className="text-sm" style={{ color: "#0D1F3C" }}>
-                      0412 496 758
+                      {business.phoneDisplay}
                     </span>
                   </li>
                   <li className="flex gap-3 items-center">

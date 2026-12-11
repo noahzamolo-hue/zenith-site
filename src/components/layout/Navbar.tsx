@@ -7,6 +7,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
 import StarGlow from "@/components/ui/StarGlow";
+import { business } from "@/lib/business";
 
 const navLinks = [
   { label: "Services", href: "/services" },
@@ -16,8 +17,8 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-const PHONE_DISPLAY = "0412 496 758";
-const PHONE_HREF = "tel:+61412496758";
+const PHONE_DISPLAY = business.phoneDisplay;
+const PHONE_HREF = `tel:${business.phone}`;
 
 export default function Navbar() {
   const pathname = usePathname();

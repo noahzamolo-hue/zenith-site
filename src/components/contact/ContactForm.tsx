@@ -444,7 +444,7 @@ export default function ContactForm({
           style={{ color: "#9B1C1C", backgroundColor: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.25)" }}
         >
           Sorry, your request didn&apos;t send. Please try again, or call us on{" "}
-          <a href="tel:+61412496758" style={{ fontWeight: 600 }}>0412 496 758</a>.
+          <a href={`tel:${business.phone}`} style={{ fontWeight: 600 }}>{business.phoneDisplay}</a>.
         </p>
       )}
 
@@ -463,8 +463,8 @@ export default function ContactForm({
       </p>
       <p className="text-sm text-center" style={{ color: "#6B7A8D" }}>
         Prefer to call?{" "}
-        <a href="tel:+61412496758" style={{ color: "#2A7FBC", fontWeight: 600 }}>
-          0412 496 758
+        <a href={`tel:${business.phone}`} style={{ color: "#2A7FBC", fontWeight: 600 }}>
+          {business.phoneDisplay}
         </a>
       </p>
     </form>

@@ -109,7 +109,7 @@ export default function Footer() {
             </li>
             <li className="flex gap-3 items-center">
               <Phone size={14} className="shrink-0" style={{ color: "#2A7FBC" }} />
-              <a href="tel:+61412496758" className="text-white/55 hover:text-white text-sm transition-colors">0412 496 758</a>
+              <a href={`tel:${business.phone}`} className="text-white/55 hover:text-white text-sm transition-colors">{business.phoneDisplay}</a>
             </li>
             <li className="flex gap-3 items-center">
               <Mail size={14} className="shrink-0" style={{ color: "#2A7FBC" }} />
