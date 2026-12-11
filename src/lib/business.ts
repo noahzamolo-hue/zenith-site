@@ -23,10 +23,10 @@ export const business = {
   logo: `${SITE_URL}/logo.png`,
   image: `${SITE_URL}/adelaide-clinic.jpg`,
 
-  // TODO(Noah): paste the public Google Business Profile link (the
-  // "Share" link from Google Maps) and the LinkedIn company page.
-  // Empty strings are skipped, so nothing shows until these are set.
-  googleBusinessProfileUrl: '',
+  // Google Business Profile for "Zenith Facility Management" (its Maps CID link,
+  // which keeps working if the business name changes).
+  // TODO(Noah): add the LinkedIn company page. Empty strings are skipped.
+  googleBusinessProfileUrl: 'https://maps.google.com/?cid=13352274109965384310',
   linkedInUrl: '',
 
   // GHL booking calendar for walkthroughs. People who send the form
