@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { business } from "@/lib/business";
@@ -41,6 +41,12 @@ type Props = {
 export default function ContactForm({ source = "contact-page", compact = false }: Props) {
   const [form, setForm] = useState<FormState>(initialState);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  // For the spam check: when the form was first shown, and a hidden
+  // field people never see but bots fill in.
+  const startedAt = useRef(Date.now());
+  const [honeypot, setHoneypot] = useState("");
   const [focused, setFocused] = useState<string | null>(null);
 
   const handleChange = (
@@ -51,44 +57,39 @@ export default function ContactForm({ source = "contact-page", compact = false }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
+    setSending(true);
+    setFailed(false);
 
-    const nameParts = form.name.trim().split(/\s+/);
-    const payload = {
-      timestamp: new Date().toISOString(),
-      event_type: "contact_form_submitted",
-      campaign_name: "Zenith Facility Management Campaigns",
-      workspace: "",
-      campaign_id: "",
-      lead_email: form.email,
-      firstName: nameParts[0] || "",
-      lastName: nameParts.slice(1).join(" ") || "",
-      companyName: form.practice,
-      website: "",
-      phone: form.phone,
-      step: 1,
-      email_account: "",
-      message: [
-        form.message,
-        form.preferredTime && `Preferred walkthrough time: ${form.preferredTime}`,
-      ]
-        .filter(Boolean)
-        .join("\n\n"),
-      preferred_walkthrough_time: form.preferredTime,
-      form_source: source,
-      page_url: typeof window !== "undefined" ? window.location.href : "",
-    };
-
+    let ok = false;
     try {
-      await fetch(
-        "https://services.leadconnectorhq.com/hooks/SLfn8Ix92WDxEmw7dvCR/webhook-trigger/522f2d40-524b-41f0-9f84-40509f83cc58",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        },
-      );
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          message: [
+            form.message,
+            form.preferredTime && `Preferred walkthrough time: ${form.preferredTime}`,
+          ]
+            .filter(Boolean)
+            .join("\n\n"),
+          source,
+          page_url: window.location.href,
+          started_at: startedAt.current,
+          company_website: honeypot,
+        }),
+      });
+      ok = res.ok;
     } catch {
-      // fire-and-forget — don't block the thank-you state
+      ok = false;
+    }
+
+    setSending(false);
+    if (!ok) {
+      // Keep what they typed and tell them, instead of a false "thanks".
+      setFailed(true);
+      return;
     }
 
     sendGTMEvent({
@@ -293,12 +294,38 @@ export default function ContactForm({ source = "contact-page", compact = false }
       </div>
       )}
 
+      {/* Hidden from people; bots that fill it are dropped */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+        <label htmlFor={`company_website-${source}`}>Leave this empty</label>
+        <input
+          id={`company_website-${source}`}
+          name="company_website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
+      {failed && (
+        <p
+          role="alert"
+          className="text-sm rounded-lg p-3"
+          style={{ color: "#9B1C1C", backgroundColor: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.25)" }}
+        >
+          Sorry, your request didn&apos;t send. Please try again, or call us on{" "}
+          <a href="tel:+61412496758" style={{ fontWeight: 600 }}>0412 496 758</a>.
+        </p>
+      )}
+
       <button
         type="submit"
+        disabled={sending}
         className="w-full flex items-center justify-center gap-2.5 text-white font-semibold py-4 rounded-xl text-base tracking-wide transition-all duration-200 hover:opacity-90 active:scale-98"
         style={{ backgroundColor: "#2A7FBC" }}
       >
-        Book Free RACGP Walkthrough
+        {sending ? "Sending..." : "Book Free RACGP Walkthrough"}
         <Send size={16} />
       </button>
 
