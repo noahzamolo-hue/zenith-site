@@ -109,10 +109,19 @@ export default function Hero() {
             </Link>
           </motion.div>
 
+          {/* Offer up front, not buried in a bullet list */}
+          <motion.p
+            variants={item}
+            className="mt-7 text-sm font-medium"
+            style={{ color: "rgba(255,255,255,0.7)" }}
+          >
+            First clean free · 12-month fixed rate · 24-hour redo guarantee
+          </motion.p>
+
           {/* Proof and price: each hides itself until real content is set */}
           <motion.div
             variants={item}
-            className="mt-8 flex flex-col items-center gap-2"
+            className="mt-4 flex flex-col items-center gap-2"
           >
             <ReviewBadge dark />
             <StartingPrice dark />
