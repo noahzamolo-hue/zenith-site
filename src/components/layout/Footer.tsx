@@ -141,7 +141,7 @@ export default function Footer() {
         style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
       >
         <p className="text-white/25 text-xs">
-          © 2026 Zenith Facilities Group Pty Ltd, trading as Zenith Facility Management. ABN 42 699 854 227
+          © 2026 Zenith Facilities Group Pty Ltd, trading as Zenith Facility Management. ACN {business.acn} · ABN {business.abn}
         </p>
         <div className="flex items-center gap-4">
           <p className="text-white/20 text-xs">

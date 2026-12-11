@@ -8,6 +8,7 @@ export const SITE_URL = 'https://zenithfacilitymanagement.com.au'
 export const business = {
   name: 'Zenith Facility Management',
   legalName: 'Zenith Facilities Group Pty Ltd',
+  acn: '699 854 227',
   abn: '42 699 854 227',
   // TODO(Noah): swap in the new GHL phone number once it's set up.
   // This is the ONLY place the number lives: the header, footer, contact

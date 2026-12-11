@@ -41,6 +41,10 @@ export default function RootLayout({
     name: business.name,
     legalName: business.legalName,
     taxID: business.abn,
+    identifier: [
+      { '@type': 'PropertyValue', propertyID: 'ACN', value: business.acn },
+      { '@type': 'PropertyValue', propertyID: 'ABN', value: business.abn },
+    ],
     logo: business.logo,
     image: business.image,
     ...(sameAs.length ? { sameAs } : {}),
