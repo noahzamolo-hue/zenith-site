@@ -28,10 +28,10 @@ export const business = {
   googleBusinessProfileUrl: '',
   linkedInUrl: '',
 
-  // TODO(Noah): the GHL booking calendar link for walkthroughs (the
-  // calendar's "booking link" or widget URL). When set, people who send
-  // the form can pick their walkthrough time straight away.
-  walkthroughBookingUrl: '',
+  // GHL booking calendar for walkthroughs. People who send the form
+  // can pick their walkthrough time straight away on the thank-you panel.
+  walkthroughBookingUrl:
+    'https://api.leadconnectorhq.com/widget/booking/r2uJqyFMKepkHXUb3Bxj',
 }
 
 /** Profiles that describe the same business, for schema sameAs. */
