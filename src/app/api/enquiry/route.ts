@@ -117,6 +117,8 @@ export async function POST(request: Request) {
     site_type: str(body.siteType, 60),
     suburb: str(body.suburb, 80),
     cleaning_frequency: str(body.frequency, 60),
+    site_size: str(body.size, 60),
+    preferred_start: str(body.preferredStart, 60),
     preferred_walkthrough_time: str(body.preferredTime, 60),
     form_source: str(body.source, 120),
     page_url: str(body.page_url, 500),

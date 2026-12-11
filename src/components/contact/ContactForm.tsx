@@ -15,6 +15,8 @@ type FormState = {
   siteType: string;
   suburb: string;
   frequency: string;
+  size: string;
+  preferredStart: string;
   preferredTime: string;
   message: string;
 };
@@ -27,6 +29,8 @@ const initialState: FormState = {
   siteType: "",
   suburb: "",
   frequency: "",
+  size: "",
+  preferredStart: "",
   preferredTime: "",
   message: "",
 };
@@ -60,6 +64,35 @@ const FREQUENCIES = [
   "One-off clean",
   "Not sure yet",
 ];
+
+const SIZES = [
+  "Under 100 m²",
+  "100 to 300 m²",
+  "300 to 1,000 m²",
+  "Over 1,000 m²",
+  "Not sure",
+];
+
+const START_OPTIONS = [
+  "As soon as possible",
+  "Within a month",
+  "In 1 to 3 months",
+  "In 3+ months",
+  "Just comparing options",
+];
+
+const MEDICAL_TYPES = SITE_TYPES.slice(0, SITE_TYPES.indexOf("Veterinary clinic") + 1);
+
+/** The name field's label follows the type of site, so a school is not
+    asked for a "practice name". */
+function orgField(siteType: string) {
+  if (MEDICAL_TYPES.includes(siteType)) return { label: "Practice or Clinic Name", placeholder: "Your practice name" };
+  if (siteType === "Childcare or school") return { label: "School or Centre Name", placeholder: "Your school or centre" };
+  if (siteType === "Gym or fitness") return { label: "Gym or Studio Name", placeholder: "Your gym or studio" };
+  if (siteType === "Strata or body corporate") return { label: "Building or Strata Name", placeholder: "Your building" };
+  if (siteType) return { label: "Business Name", placeholder: "Your business name" };
+  return { label: "Business or Practice Name", placeholder: "Your business or practice" };
+}
 
 const TIME_OPTIONS = [
   "Weekday morning",
@@ -131,7 +164,9 @@ export default function ContactForm({
             form.message,
             form.siteType && `Site type: ${form.siteType}`,
             form.suburb && `Suburb: ${form.suburb}`,
+            form.size && `Approximate size: ${form.size}`,
             form.frequency && `How often: ${form.frequency}`,
+            form.preferredStart && `Wants to start: ${form.preferredStart}`,
             form.preferredTime && `Preferred walkthrough time: ${form.preferredTime}`,
           ]
             .filter(Boolean)
@@ -185,6 +220,42 @@ export default function ContactForm({
     marginBottom: "6px",
     display: "block",
   };
+
+  const selectField = (
+    name: "siteType" | "frequency" | "size" | "preferredStart" | "preferredTime",
+    label: string,
+    options: string[],
+    required: boolean,
+  ) => (
+    <div>
+      <label htmlFor={`${name}-${source}`} style={labelStyle}>
+        {label}
+        {!required && (
+          <>
+            {" "}
+            <span style={{ color: "#6B7A8D", fontWeight: 400 }}>(optional)</span>
+          </>
+        )}
+      </label>
+      <select
+        id={`${name}-${source}`}
+        name={name}
+        required={required}
+        value={form[name]}
+        onChange={handleChange}
+        onFocus={() => setFocused(name)}
+        onBlur={() => setFocused(null)}
+        style={fieldStyle(name)}
+      >
+        <option value="">Choose one</option>
+        {options.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
 
   if (submitted) {
     return (
@@ -254,14 +325,14 @@ export default function ContactForm({
         </div>
         <div>
           <label htmlFor={`practice-${source}`} style={labelStyle}>
-            Practice or Business Name
+            {orgField(form.siteType).label}
           </label>
           <input
             id={`practice-${source}`}
             name="practice"
             type="text"
             required
-            placeholder="Adelaide Family Medical"
+            placeholder={orgField(form.siteType).placeholder}
             value={form.practice}
             onChange={handleChange}
             onFocus={() => setFocused("practice")}
@@ -282,7 +353,7 @@ export default function ContactForm({
             name="email"
             type="email"
             required
-            placeholder="jane@yourpractice.com.au"
+            placeholder="jane@yourbusiness.com.au"
             value={form.email}
             onChange={handleChange}
             onFocus={() => setFocused("email")}
@@ -309,150 +380,51 @@ export default function ContactForm({
         </div>
       </div>
 
-      {/* Qualifying questions. The short form (compact) asks only type of
-          site and best time; suburb still goes through when a suburb page
-          pre-fills it. */}
+      {/* Qualifying questions. The short form (compact) asks type of site,
+          how often and when they want to start; the GHL calendar after the
+          form picks the walkthrough time. A suburb pre-filled by a suburb
+          page still goes through. */}
       {compact ? (
-        <div className={rowClass}>
-        <div>
-          <label htmlFor={`siteType-${source}`} style={labelStyle}>
-            Type of Site
-          </label>
-          <select
-            id={`siteType-${source}`}
-            name="siteType"
-            required
-            value={form.siteType}
-            onChange={handleChange}
-            onFocus={() => setFocused("siteType")}
-            onBlur={() => setFocused(null)}
-            style={fieldStyle("siteType")}
-          >
-            <option value="">Choose one</option>
-            {SITE_TYPES.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor={`preferredTime-${source}`} style={labelStyle}>
-            Best Time to Visit{" "}
-            <span style={{ color: "#6B7A8D", fontWeight: 400 }}>(optional)</span>
-          </label>
-          <select
-            id={`preferredTime-${source}`}
-            name="preferredTime"
-            value={form.preferredTime}
-            onChange={handleChange}
-            onFocus={() => setFocused("preferredTime")}
-            onBlur={() => setFocused(null)}
-            style={fieldStyle("preferredTime")}
-          >
-            <option value="">Choose a time</option>
-            {TIME_OPTIONS.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </div>
+        <div className={narrow ? "grid gap-4" : "grid sm:grid-cols-3 gap-5"}>
+          {selectField("siteType", "Type of Site", SITE_TYPES, true)}
+          {selectField("frequency", "How Often", FREQUENCIES, true)}
+          {selectField("preferredStart", "When to Start", START_OPTIONS, true)}
         </div>
       ) : (
         <>
           <div className={rowClass}>
-        <div>
-          <label htmlFor={`siteType-${source}`} style={labelStyle}>
-            Type of Site
-          </label>
-          <select
-            id={`siteType-${source}`}
-            name="siteType"
-            required
-            value={form.siteType}
-            onChange={handleChange}
-            onFocus={() => setFocused("siteType")}
-            onBlur={() => setFocused(null)}
-            style={fieldStyle("siteType")}
-          >
-            <option value="">Choose one</option>
-            {SITE_TYPES.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor={`suburb-${source}`} style={labelStyle}>
-            Suburb
-          </label>
-          <input
-            id={`suburb-${source}`}
-            name="suburb"
-            type="text"
-            required
-            list={`suburbs-${source}`}
-            placeholder="e.g. Norwood"
-            value={form.suburb}
-            onChange={handleChange}
-            onFocus={() => setFocused("suburb")}
-            onBlur={() => setFocused(null)}
-            style={fieldStyle("suburb")}
-          />
-          <datalist id={`suburbs-${source}`}>
-            {locations.map((l) => (
-              <option key={l.slug} value={l.suburb} />
-            ))}
-          </datalist>
-        </div>
+            {selectField("siteType", "Type of Site", SITE_TYPES, true)}
+            <div>
+              <label htmlFor={`suburb-${source}`} style={labelStyle}>
+                Suburb
+              </label>
+              <input
+                id={`suburb-${source}`}
+                name="suburb"
+                type="text"
+                required
+                list={`suburbs-${source}`}
+                placeholder="e.g. Norwood"
+                value={form.suburb}
+                onChange={handleChange}
+                onFocus={() => setFocused("suburb")}
+                onBlur={() => setFocused(null)}
+                style={fieldStyle("suburb")}
+              />
+              <datalist id={`suburbs-${source}`}>
+                {locations.map((l) => (
+                  <option key={l.slug} value={l.suburb} />
+                ))}
+              </datalist>
+            </div>
           </div>
           <div className={rowClass}>
-        <div>
-          <label htmlFor={`frequency-${source}`} style={labelStyle}>
-            How Often{" "}
-            <span style={{ color: "#6B7A8D", fontWeight: 400 }}>(optional)</span>
-          </label>
-          <select
-            id={`frequency-${source}`}
-            name="frequency"
-            value={form.frequency}
-            onChange={handleChange}
-            onFocus={() => setFocused("frequency")}
-            onBlur={() => setFocused(null)}
-            style={fieldStyle("frequency")}
-          >
-            <option value="">Choose one</option>
-            {FREQUENCIES.map((f) => (
-              <option key={f} value={f}>
-                {f}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor={`preferredTime-${source}`} style={labelStyle}>
-            Best Time to Visit{" "}
-            <span style={{ color: "#6B7A8D", fontWeight: 400 }}>(optional)</span>
-          </label>
-          <select
-            id={`preferredTime-${source}`}
-            name="preferredTime"
-            value={form.preferredTime}
-            onChange={handleChange}
-            onFocus={() => setFocused("preferredTime")}
-            onBlur={() => setFocused(null)}
-            style={fieldStyle("preferredTime")}
-          >
-            <option value="">Choose a time</option>
-            {TIME_OPTIONS.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </div>
+            {selectField("size", "Approximate Size", SIZES, false)}
+            {selectField("frequency", "How Often", FREQUENCIES, true)}
+          </div>
+          <div className={rowClass}>
+            {selectField("preferredStart", "When Would You Like to Start?", START_OPTIONS, true)}
+            {selectField("preferredTime", "Best Time to Visit", TIME_OPTIONS, false)}
           </div>
         </>
       )}
@@ -468,7 +440,7 @@ export default function ContactForm({
           id={`message-${source}`}
           name="message"
           rows={5}
-          placeholder="Tell us about your practice — number of rooms, current cleaning setup, any specific concerns..."
+          placeholder="Tell us about your site: number of rooms, current cleaning setup, any specific concerns..."
           value={form.message}
           onChange={handleChange}
           onFocus={() => setFocused("message")}
