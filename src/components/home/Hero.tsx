@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import ReviewBadge from "@/components/proof/ReviewBadge";
+import StartingPrice from "@/components/proof/StartingPrice";
 
 const container = {
   hidden: {},
@@ -105,6 +107,15 @@ export default function Hero() {
             >
               Get a free estimate
             </Link>
+          </motion.div>
+
+          {/* Proof and price: each hides itself until real content is set */}
+          <motion.div
+            variants={item}
+            className="mt-8 flex flex-col items-center gap-2"
+          >
+            <ReviewBadge dark />
+            <StartingPrice dark />
           </motion.div>
         </motion.div>
       </div>

@@ -17,6 +17,7 @@ import ProblemSection from "@/components/home/ProblemSection";
 import Comparison from "@/components/home/Comparison";
 import ComplianceProcess from "@/components/home/ComplianceProcess";
 import FAQ from "@/components/home/FAQ";
+import SocialProof from "@/components/home/SocialProof";
 import FinalCTA from "@/components/home/FinalCTA";
 import ClinicTypesGrid from "@/components/home/ClinicTypesGrid";
 import { faqs } from "@/lib/faqs";
@@ -40,6 +41,7 @@ export default function HomePage() {
       />
       <Hero />
       <TrustStrip />
+      <SocialProof />
       <ProblemSection />
       <Comparison />
       <ClinicTypesGrid />

@@ -2,28 +2,24 @@
 
 import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
+import { testimonials } from "@/lib/proof";
 
-const testimonials = [
-  {
-    // SWAP: Replace with real testimonial from a Practice Manager
-    quote:
-      "We'd been with our previous cleaner for three years and assumed everything was fine. Zenith's walkthrough found four areas that would have flagged in our RACGP review. The switch was easy, and the documentation they provide is exactly what our accreditor wants to see.",
-    // SWAP: Replace with real name and clinic
-    author: "Practice Manager",
-    practice: "GP Practice, Adelaide CBD",
-  },
-  {
-    // SWAP: Replace with real testimonial from a Practice Manager
-    quote:
-      "What sold me was the photo-documented checklist after every clean. I can actually show our accreditation team evidence, not just tell them we get cleaned regularly. That's a real shift from what we had before.",
-    // SWAP: Replace with real name and clinic
-    author: "Practice Manager",
-    practice: "Medical Centre, Adelaide Hills",
-  },
-];
+type Props = {
+  /** Show quotes from this clinic type first. */
+  clinicType?: string;
+};
 
 
-export default function SocialProof() {
+
+export default function SocialProof({ clinicType }: Props) {
+  // Real quotes only (src/lib/proof.ts). Hidden until there are some.
+  if (testimonials.length === 0) return null;
+  const ordered = clinicType
+    ? [...testimonials].sort(
+        (a, b) => Number(b.clinicType === clinicType) - Number(a.clinicType === clinicType),
+      )
+    : testimonials;
+
   return (
     <section className="py-24 md:py-32" style={{ backgroundColor: "#ffffff" }}>
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
@@ -58,7 +54,7 @@ export default function SocialProof() {
 
         {/* Testimonials */}
         <div className="grid md:grid-cols-2 gap-6 mb-16">
-          {testimonials.map(({ quote, author, practice }, i) => (
+          {ordered.slice(0, 4).map(({ quote, author, practice }, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 24 }}
@@ -86,11 +82,6 @@ export default function SocialProof() {
                 className="pt-5 flex items-center gap-4"
                 style={{ borderTop: "1px solid rgba(13,31,60,0.07)" }}
               >
-                {/* SWAP: Replace with photo of the practice manager */}
-                <div
-                  className="w-10 h-10 rounded-full shrink-0"
-                  style={{ backgroundColor: "rgba(42,127,188,0.15)" }}
-                />
                 <div>
                   <p
                     className="text-sm font-semibold leading-none mb-1"

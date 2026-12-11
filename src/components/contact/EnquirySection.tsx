@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { Check } from 'lucide-react'
 import ContactForm from '@/components/contact/ContactForm'
+import ReviewBadge from '@/components/proof/ReviewBadge'
+import StartingPrice from '@/components/proof/StartingPrice'
 
 /* On-page enquiry block for service and suburb pages, so nobody has
    to click away to /contact to book a walkthrough. */
@@ -39,6 +41,10 @@ export default function EnquirySection({
               </li>
             ))}
           </ul>
+          <div className="mb-6 space-y-2">
+            <ReviewBadge />
+            <StartingPrice />
+          </div>
           <p className="text-sm" style={{ color: '#6B7A8D' }}>
             Want a number first?{' '}
             <Link href="/estimate" style={{ color: '#2A7FBC', fontWeight: 600 }}>

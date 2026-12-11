@@ -5,6 +5,7 @@ import { ArrowRight, Check, ArrowLeft } from 'lucide-react'
 import { clinicTypes, getClinicBySlug } from '@/lib/clinicTypes'
 import { BUSINESS_ID, SITE_URL } from '@/lib/business'
 import EnquirySection from '@/components/contact/EnquirySection'
+import SocialProof from '@/components/home/SocialProof'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -236,6 +237,9 @@ export default async function ClinicTypePage({ params }: Props) {
           </p>
         </div>
       </section>
+
+      {/* Testimonials: hidden until real quotes are added */}
+      <SocialProof clinicType={slug} />
 
       {/* Enquiry form on the page */}
       <EnquirySection
