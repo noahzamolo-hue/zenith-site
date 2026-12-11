@@ -1,5 +1,19 @@
 import type { Metadata } from 'next'
+import { DM_Sans, DM_Mono } from 'next/font/google'
 import EstimateFlow from '@/components/estimate/EstimateFlow'
+
+// Only the estimate tool uses DM Sans and DM Mono, so load them here
+// instead of on every page.
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-dm-sans',
+})
+const dmMono = DM_Mono({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-dm-mono',
+})
 
 export const metadata: Metadata = {
   title: 'Get Your Free RACGP Compliance Estimate',
@@ -9,5 +23,9 @@ export const metadata: Metadata = {
 }
 
 export default function EstimatePage() {
-  return <EstimateFlow />
+  return (
+    <div className={`${dmSans.variable} ${dmMono.variable}`}>
+      <EstimateFlow />
+    </div>
+  )
 }

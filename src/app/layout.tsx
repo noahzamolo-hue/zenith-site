@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, DM_Sans, DM_Mono } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import { business, sameAs, BUSINESS_ID, SITE_URL } from "@/lib/business";
@@ -11,16 +11,6 @@ const playfair = Playfair_Display({
   weight: ["400", "700"],
   style: ["normal", "italic"],
   variable: "--font-playfair",
-});
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-dm-sans",
-});
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-dm-mono",
 });
 
 export const metadata: Metadata = {
@@ -134,7 +124,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.className} ${playfair.variable} ${dmSans.variable} ${dmMono.variable} min-h-screen flex flex-col`}
+        className={`${inter.className} ${playfair.variable} min-h-screen flex flex-col`}
       >
         {children}
       </body>
