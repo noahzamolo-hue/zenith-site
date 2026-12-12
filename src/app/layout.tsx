@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, DM_Sans, DM_Mono } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
+import { business, sameAs, BUSINESS_ID, SITE_URL } from "@/lib/business";
+import { locations } from "@/lib/locations";
 
 const inter = Inter({ subsets: ["latin"] });
 const playfair = Playfair_Display({
@@ -9,16 +11,6 @@ const playfair = Playfair_Display({
   weight: ["400", "700"],
   style: ["normal", "italic"],
   variable: "--font-playfair",
-});
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-dm-sans",
-});
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-dm-mono",
 });
 
 export const metadata: Metadata = {
@@ -44,17 +36,30 @@ export default function RootLayout({
 }) {
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Zenith Facility Management",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": BUSINESS_ID,
+    name: business.name,
+    legalName: business.legalName,
+    taxID: business.abn,
+    identifier: [
+      { '@type': 'PropertyValue', propertyID: 'ACN', value: business.acn },
+      { '@type': 'PropertyValue', propertyID: 'ABN', value: business.abn },
+    ],
+    logo: business.logo,
+    image: business.image,
+    ...(sameAs.length ? { sameAs } : {}),
     description:
       "RACGP GP4.1 compliant medical and clinical cleaning for Adelaide GP practices, specialist clinics, allied health, day surgeries, dental clinics, pathology centres, radiology centres, and medical centres.",
-    url: "https://zenithfacilitymanagement.com.au",
-    telephone: "+61412496758",
-    email: "noah@zenithfacilitymanagement.com.au",
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: "Adelaide, South Australia",
-    },
+    url: SITE_URL,
+    telephone: business.phone,
+    email: business.email,
+    areaServed: [
+      { "@type": "City", name: "Adelaide" },
+      ...locations.map((l) => ({
+        "@type": "Place",
+        name: `${l.suburb}, South Australia`,
+      })),
+    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Adelaide",
@@ -76,6 +81,15 @@ export default function RootLayout({
       "Dental clinic cleaning",
       "Pathology cleaning",
       "Radiology cleaning",
+      "Commercial cleaning",
+      "Office cleaning",
+      "Childcare centre cleaning",
+      "School cleaning",
+      "Gym cleaning",
+      "Retail cleaning",
+      "Strata cleaning",
+      "Warehouse and industrial cleaning",
+      "Builders cleaning",
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -123,7 +137,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.className} ${playfair.variable} ${dmSans.variable} ${dmMono.variable} min-h-screen flex flex-col`}
+        className={`${inter.className} ${playfair.variable} min-h-screen flex flex-col`}
       >
         {children}
       </body>

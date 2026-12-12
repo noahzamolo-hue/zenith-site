@@ -2,6 +2,10 @@ import { MetadataRoute } from 'next'
 import { clinicTypes } from '@/lib/clinicTypes'
 import { locations } from '@/lib/locations'
 import { guides } from '@/lib/guides'
+import { commercialVerticals } from '@/lib/commercialVerticals'
+
+// Date the commercial pages' content last changed. Update it when the content changes, not on every build.
+const COMMERCIAL_UPDATED = new Date('2026-12-13')
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://zenithfacilitymanagement.com.au'
@@ -28,10 +32,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
+  const commercialPages = commercialVerticals.map(v => ({
+    url: `${base}/commercial-cleaning/${v.slug}`,
+    lastModified: COMMERCIAL_UPDATED,
+    changeFrequency: 'monthly' as const,
+    priority: 0.85,
+  }))
+
   return [
     { url: base, lastModified: now, changeFrequency: 'monthly', priority: 1.0 },
     { url: `${base}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     ...clinicPages,
+    { url: `${base}/commercial-cleaning`, lastModified: COMMERCIAL_UPDATED, changeFrequency: 'monthly', priority: 0.9 },
+    ...commercialPages,
     ...locationPages,
     { url: `${base}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.75 },
     ...guidePages,

@@ -6,6 +6,8 @@ export interface Guide {
   readMinutes: number
   datePublished: string
   dateModified: string
+  /** Service page slugs to link at the end of the guide. */
+  relatedServices: string[]
 }
 
 export const guides: Guide[] = [
@@ -18,6 +20,7 @@ export const guides: Guide[] = [
     readMinutes: 7,
     datePublished: '2026-06-10',
     dateModified: '2026-06-10',
+    relatedServices: ['gp-practice', 'medical-centre'],
   },
   {
     slug: 'prepare-practice-accreditation-audit',
@@ -28,6 +31,7 @@ export const guides: Guide[] = [
     readMinutes: 8,
     datePublished: '2026-06-10',
     dateModified: '2026-06-10',
+    relatedServices: ['gp-practice', 'medical-centre', 'day-surgery'],
   },
   {
     slug: 'colour-coded-cleaning-explained',
@@ -38,6 +42,7 @@ export const guides: Guide[] = [
     readMinutes: 6,
     datePublished: '2026-06-10',
     dateModified: '2026-06-10',
+    relatedServices: ['gp-practice', 'specialist-clinic'],
   },
   {
     slug: 'cleaning-documentation-accreditation',
@@ -48,6 +53,7 @@ export const guides: Guide[] = [
     readMinutes: 7,
     datePublished: '2026-06-10',
     dateModified: '2026-06-10',
+    relatedServices: ['gp-practice', 'medical-centre'],
   },
   {
     slug: 'racgp-cleaning-requirements-checklist',
@@ -58,6 +64,7 @@ export const guides: Guide[] = [
     readMinutes: 8,
     datePublished: '2026-06-10',
     dateModified: '2026-06-10',
+    relatedServices: ['gp-practice', 'medical-centre'],
   },
 ]
 

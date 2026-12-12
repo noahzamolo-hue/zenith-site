@@ -3,7 +3,10 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import HeroFormCard from "@/components/contact/HeroFormCard";
+import ReviewBadge from "@/components/proof/ReviewBadge";
+import StartingPrice from "@/components/proof/StartingPrice";
 
 const container = {
   hidden: {},
@@ -42,11 +45,12 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pt-32 pb-24">
+        <div className="w-full max-w-6xl mx-auto grid lg:grid-cols-[1fr_400px] gap-12 items-center">
         <motion.div
           variants={container}
           initial="hidden"
           animate="visible"
-          className="max-w-4xl mx-auto text-center"
+          className="text-center lg:text-left"
         >
           {/* Eyebrow */}
           <motion.div
@@ -63,21 +67,21 @@ export default function Hero() {
             <div className="h-px w-8" style={{ backgroundColor: "#2A7FBC" }} />
           </motion.div>
 
-          {/* H1 */}
-          <motion.h1
-            variants={item}
-            className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-bold leading-[1.06] tracking-tight mb-7"
+          {/* H1: plain element, visible on first paint so it can count as the
+              page's largest element without waiting for the animation. */}
+          <h1
+            className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-[56px] font-bold leading-[1.06] tracking-tight mb-7"
             style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
           >
-            Clinical-grade cleaning for
+            Medical clinic cleaning in
             <br />
-            <span style={{ color: "#2A7FBC" }}>Adelaide&apos;s</span> healthcare sector
-          </motion.h1>
+            <span style={{ color: "#2A7FBC" }}>Adelaide</span>, built for accreditation
+          </h1>
 
           {/* Supporting copy */}
           <motion.p
             variants={item}
-            className="text-white/70 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto"
+            className="text-white/70 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto lg:mx-0"
           >
             GP practices, dental, allied health, specialists, day surgeries and
             more — every vertical answers to a different accreditation body, and
@@ -88,16 +92,8 @@ export default function Hero() {
           {/* CTAs */}
           <motion.div
             variants={item}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
           >
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2.5 text-white font-semibold px-8 py-4 rounded-lg text-base tracking-wide transition-all duration-200 hover:opacity-90 active:scale-95"
-              style={{ backgroundColor: "#2A7FBC" }}
-            >
-              Book Free Compliance Walkthrough
-              <ArrowRight size={17} />
-            </Link>
             <Link
               href="/estimate"
               className="inline-flex items-center gap-2 text-white/75 font-medium px-8 py-4 rounded-lg text-base transition-all duration-200 hover:text-white hover:border-white/40"
@@ -106,7 +102,29 @@ export default function Hero() {
               Get a free estimate
             </Link>
           </motion.div>
+
+          {/* Offer up front, not buried in a bullet list */}
+          <motion.p
+            variants={item}
+            className="mt-7 text-sm font-medium"
+            style={{ color: "rgba(255,255,255,0.7)" }}
+          >
+            First clean free · 12-month fixed rate · 24-hour redo guarantee
+          </motion.p>
+
+          {/* Proof and price: each hides itself until real content is set */}
+          <motion.div
+            variants={item}
+            className="mt-4 flex flex-col items-center lg:items-start gap-2"
+          >
+            <ReviewBadge dark />
+            <StartingPrice dark />
+          </motion.div>
         </motion.div>
+
+        {/* Short walkthrough form at the top of the home page */}
+        <HeroFormCard source="home-top" />
+        </div>
       </div>
 
       {/* Scroll indicator */}

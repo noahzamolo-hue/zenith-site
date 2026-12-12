@@ -1,8 +1,27 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Check, ArrowLeft } from 'lucide-react'
+import { Check, ArrowLeft } from 'lucide-react'
 import { clinicTypes, getClinicBySlug } from '@/lib/clinicTypes'
+import { BUSINESS_ID, SITE_URL } from '@/lib/business'
+import EnquirySection from '@/components/contact/EnquirySection'
+import HeroFormCard from '@/components/contact/HeroFormCard'
+import ServiceFAQ, { serviceFaqs } from '@/components/services/ServiceFAQ'
+
+// Pre-selects the form's "Type of site" on each service page.
+const SITE_TYPE_BY_SERVICE: Record<string, string> = {
+  'gp-practice': 'GP practice',
+  'medical-centre': 'Medical centre',
+  'specialist-clinic': 'Specialist clinic',
+  'allied-health': 'Allied health',
+  'dental-clinic': 'Dental clinic',
+  'day-surgery': 'Day surgery',
+  pathology: 'Pathology or radiology',
+  radiology: 'Pathology or radiology',
+  'aged-care': 'Aged care',
+  pharmacy: 'Pharmacy',
+  veterinary: 'Veterinary clinic',
+}
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -42,18 +61,40 @@ export default async function ClinicTypePage({ params }: Props) {
     ],
   }
 
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: clinic.name,
+    serviceType: clinic.name.replace(/ Adelaide$/, ''),
+    description: clinic.metaDescription,
+    url: `${SITE_URL}/services/${slug}`,
+    provider: { '@id': BUSINESS_ID },
+    areaServed: { '@type': 'City', name: 'Adelaide' },
+  }
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: serviceFaqs.map(f => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  }
+
   return (
     <div style={{ backgroundColor: '#F7F9FC' }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, serviceSchema, faqSchema]) }}
       />
       {/* Hero */}
       <section
         className="pt-36 pb-20"
         style={{ backgroundColor: '#0D1F3C', borderBottom: '1px solid rgba(255,255,255,0.06)' }}
       >
-        <div className="max-w-4xl mx-auto px-6 lg:px-10">
+        <div className="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-[1fr_400px] gap-12 items-start">
+          <div>
           <Link
             href="/services"
             className="inline-flex items-center gap-2 text-white/40 hover:text-white/70 text-sm mb-8 transition-colors"
@@ -76,6 +117,11 @@ export default async function ClinicTypePage({ params }: Props) {
           <p className="text-white/55 text-lg max-w-2xl leading-relaxed">
             {clinic.subheadline}
           </p>
+          </div>
+          <HeroFormCard
+            source={`service-${slug}-top`}
+            defaultSiteType={SITE_TYPE_BY_SERVICE[slug]}
+          />
         </div>
       </section>
 
@@ -216,37 +262,16 @@ export default async function ClinicTypePage({ params }: Props) {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20" style={{ backgroundColor: '#ffffff' }}>
-        <div className="max-w-2xl mx-auto px-6 text-center">
-          <h2
-            className="text-3xl font-bold mb-4"
-            style={{ color: '#0D1F3C', fontFamily: 'var(--font-playfair), Georgia, serif' }}
-          >
-            Ready to get started?
-          </h2>
-          <p className="text-base leading-relaxed mb-8" style={{ color: '#6B7A8D' }}>
-            {clinic.cta}. No cost, no obligation — we walk every room and give you a written compliance report whether or not you become a client.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2.5 text-white font-semibold px-8 py-4 rounded-lg text-base tracking-wide transition-all duration-200 hover:opacity-90"
-              style={{ backgroundColor: '#2A7FBC' }}
-            >
-              Book Free Walkthrough
-              <ArrowRight size={17} />
-            </Link>
-            <Link
-              href="/estimate"
-              className="inline-flex items-center justify-center gap-2.5 font-semibold px-8 py-4 rounded-lg text-base tracking-wide transition-all duration-200"
-              style={{ color: '#0D1F3C', border: '1.5px solid rgba(13,31,60,0.2)', backgroundColor: 'transparent' }}
-            >
-              Get a price estimate
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Answered questions */}
+      <ServiceFAQ heading={`${clinic.shortName}: common questions`} />
+
+      {/* Enquiry form on the page */}
+      <EnquirySection
+        heading="Book your free walkthrough"
+        intro={`${clinic.cta}. No cost, no obligation: we walk every room and give you a written compliance report whether or not you become a client.`}
+        source={`service-${slug}`}
+        defaultSiteType={SITE_TYPE_BY_SERVICE[slug]}
+      />
 
       {/* Other clinic types */}
       <section className="py-16" style={{ backgroundColor: '#F7F9FC', borderTop: '1px solid rgba(13,31,60,0.06)' }}>

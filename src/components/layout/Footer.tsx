@@ -1,11 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Mail, Phone, Lock } from "lucide-react";
+import { business } from "@/lib/business";
 import StarGlow from "@/components/ui/StarGlow";
 import { locations } from "@/lib/locations";
 
 const navLinks = [
-  { label: "Services", href: "/services" },
+  { label: "Medical Cleaning", href: "/services" },
+  { label: "Commercial Cleaning", href: "/commercial-cleaning" },
   { label: "About", href: "/about" },
   { label: "Guides", href: "/guides" },
   { label: "Contact", href: "/contact" },
@@ -108,7 +110,7 @@ export default function Footer() {
             </li>
             <li className="flex gap-3 items-center">
               <Phone size={14} className="shrink-0" style={{ color: "#2A7FBC" }} />
-              <a href="tel:+61412496758" className="text-white/55 hover:text-white text-sm transition-colors">0412 496 758</a>
+              <a href={`tel:${business.phone}`} className="text-white/55 hover:text-white text-sm transition-colors">{business.phoneDisplay}</a>
             </li>
             <li className="flex gap-3 items-center">
               <Mail size={14} className="shrink-0" style={{ color: "#2A7FBC" }} />
@@ -116,6 +118,19 @@ export default function Footer() {
                 noah@zenithfacilitymanagement.com.au
               </span>
             </li>
+            {business.googleBusinessProfileUrl && (
+              <li className="flex gap-3 items-center">
+                <MapPin size={14} className="shrink-0" style={{ color: "#2A7FBC" }} />
+                <a
+                  href={business.googleBusinessProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/55 hover:text-white text-sm transition-colors"
+                >
+                  Zenith on Google Maps
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>
@@ -126,7 +141,7 @@ export default function Footer() {
         style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
       >
         <p className="text-white/25 text-xs">
-          © 2026 Zenith Facility Management Pty Ltd. All rights reserved. ABN 55 839 625 234
+          © 2026 Zenith Facilities Group Pty Ltd, trading as Zenith Facility Management. ACN {business.acn} · ABN {business.abn}
         </p>
         <div className="flex items-center gap-4">
           <p className="text-white/20 text-xs">

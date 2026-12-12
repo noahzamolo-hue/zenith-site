@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Clock } from 'lucide-react'
 import type { Guide } from '@/lib/guides'
+import { getClinicBySlug } from '@/lib/clinicTypes'
 
 export function ArticleShell({ guide, children }: { guide: Guide; children: React.ReactNode }) {
   const articleSchema = {
@@ -61,6 +62,30 @@ export function ArticleShell({ guide, children }: { guide: Guide; children: Reac
       <article className="py-16">
         <div className="max-w-3xl mx-auto px-6 lg:px-10 space-y-8 text-[15px] leading-[1.8]" style={{ color: '#4A5568' }}>
           {children}
+
+          {guide.relatedServices.length > 0 && (
+            <div className="!mt-12 pt-8" style={{ borderTop: '1px solid rgba(13,31,60,0.08)' }}>
+              <p className="text-xs font-bold tracking-[0.22em] uppercase mb-4" style={{ color: '#6B7A8D' }}>
+                Related services
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {guide.relatedServices.map(slug => {
+                  const clinic = getClinicBySlug(slug)
+                  if (!clinic) return null
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/services/${slug}`}
+                      className="text-sm px-4 py-2 rounded-full"
+                      style={{ border: '1px solid rgba(13,31,60,0.12)', color: '#0D1F3C' }}
+                    >
+                      {clinic.name}
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+          )}
 
           <div
             className="rounded-2xl p-8 md:p-10 text-center !mt-14"

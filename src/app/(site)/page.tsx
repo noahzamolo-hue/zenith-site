@@ -17,7 +17,7 @@ import ProblemSection from "@/components/home/ProblemSection";
 import Comparison from "@/components/home/Comparison";
 import ComplianceProcess from "@/components/home/ComplianceProcess";
 import FAQ from "@/components/home/FAQ";
-import FinalCTA from "@/components/home/FinalCTA";
+import EnquirySection from "@/components/contact/EnquirySection";
 import ClinicTypesGrid from "@/components/home/ClinicTypesGrid";
 import { faqs } from "@/lib/faqs";
 
@@ -45,7 +45,11 @@ export default function HomePage() {
       <ClinicTypesGrid />
       <ComplianceProcess />
       <FAQ />
-      <FinalCTA />
+      <EnquirySection
+        heading="Ready to switch to a RACGP-compliant cleaner?"
+        intro="Book a free 30-minute compliance walkthrough. We visit your site, assess every room and give you a written report, whether you become a client or not."
+        source="home"
+      />
     </>
   );
 }
