@@ -42,6 +42,12 @@ export interface CommercialVertical {
   related: string[]
   /** Optional link to a medical service page that fits this buyer */
   medicalLink?: { href: string; label: string }
+  /** Optional deeper sections, used on the highest-volume pages */
+  siteKinds?: { heading: string; items: { title: string; detail: string }[] }
+  taskSchedule?: { heading: string; intro: string; rows: { area: string; everyVisit: string; periodic: string }[] }
+  frequencies?: { heading: string; rows: { visits: string; suits: string }[] }
+  cost?: { heading: string; intro: string; factors: string[]; close: string }
+  switching?: { heading: string; intro: string; steps: string[] }
 }
 
 export const commercialVerticals: CommercialVertical[] = [
@@ -141,8 +147,129 @@ export const commercialVerticals: CommercialVertical[] = [
         q: 'Can you clean a shared or strata office building?',
         a: 'Yes. We can clean your tenancy only, or work with building management on common areas too. See our strata cleaning page for common-area work.',
       },
+      {
+        q: 'How do I switch from my current office cleaner?',
+        a: 'Check your notice period, book a free walkthrough, and compare our written scope and fixed price with what you pay now. If you go ahead, we plan the first clean for the day after your current cleaner finishes, so there is no gap.',
+      },
+      {
+        q: 'Can we change the scope or number of cleans later?',
+        a: 'Yes. Offices grow, move floors and change how often people come in. Tell us what has changed and we update the scope and monthly price in writing.',
+      },
+      {
+        q: 'Do you clean offices outside the CBD?',
+        a: 'Yes. We clean offices across metropolitan Adelaide and the Adelaide Hills, from the city and inner suburbs out to the northern, southern, eastern and western suburbs.',
+      },
     ],
     related: ['strata-cleaning', 'retail-cleaning', 'builders-cleaning'],
+    siteKinds: {
+      heading: 'Offices we clean across Adelaide',
+      items: [
+        {
+          title: 'CBD office floors',
+          detail:
+            'Single floors and whole tenancies in city buildings, cleaned after the building empties, working within building management rules for loading docks, lifts and after-hours access.',
+        },
+        {
+          title: 'Suburban and business-park offices',
+          detail:
+            'Standalone offices in places like Mile End, Kent Town, Unley, Mawson Lakes and the Adelaide Hills, often with their own car park, kitchen and several bathrooms to look after.',
+        },
+        {
+          title: 'Professional practices',
+          detail:
+            'Accountants, law firms, real estate agencies and financial planners, where the reception and meeting rooms are seen by clients every day and confidential paperwork stays untouched on desks.',
+        },
+        {
+          title: 'Coworking and shared offices',
+          detail:
+            'Hot desks, phone booths and shared kitchens used by many people a day, which need high-touch points wiped every visit rather than once a week.',
+        },
+        {
+          title: 'Open-plan and call centre floors',
+          detail:
+            'Large floors with dense desk layouts, headsets and shared equipment, where the main risk is illness passing through the team.',
+        },
+        {
+          title: 'Not-for-profit and community offices',
+          detail:
+            'Smaller teams on tight budgets who need a reliable clean a couple of times a week and a clear monthly price they can plan around.',
+        },
+      ],
+    },
+    taskSchedule: {
+      heading: 'What gets cleaned, and how often',
+      intro:
+        'Your written scope lists every task. This is the usual starting point for an Adelaide office, which we adjust after walking your floor.',
+      rows: [
+        {
+          area: 'Desks and workstations',
+          everyVisit: 'Clear desk surfaces wiped, bins emptied, chairs tucked in',
+          periodic: 'Monitors, phones and keyboards detailed; chair bases and desk legs wiped',
+        },
+        {
+          area: 'Kitchen and break-out',
+          everyVisit: 'Benches, sink, tap and appliance fronts cleaned; floor mopped',
+          periodic: 'Microwave inside, fridge shelves cleared of old food by agreement, cupboard fronts',
+        },
+        {
+          area: 'Bathrooms',
+          everyVisit: 'Toilets, basins, mirrors and floor disinfected; consumables restocked',
+          periodic: 'Tiles and grout, partitions, vents and skirting',
+        },
+        {
+          area: 'Floors',
+          everyVisit: 'Carpets vacuumed, hard floors mopped, entry mats shaken',
+          periodic: 'Carpet steam clean and hard-floor scrub, quoted as add-ons',
+        },
+        {
+          area: 'Reception and meeting rooms',
+          everyVisit: 'Glass doors and reception desk polished, tables wiped, chairs straightened',
+          periodic: 'Internal glass partitions, skirting boards and high dusting',
+        },
+        {
+          area: 'High-touch points',
+          everyVisit: 'Door handles, light switches, lift buttons, printers and shared phones',
+          periodic: 'Not periodic: these are done every visit',
+        },
+      ],
+    },
+    frequencies: {
+      heading: 'How many cleans a week does your office need?',
+      rows: [
+        { visits: 'Five a week', suits: 'Busy offices of 30 or more people, client-facing receptions and shared kitchens used all day' },
+        { visits: 'Three a week', suits: 'Offices of 10 to 30 people, usually Monday, Wednesday and Friday so the floor never goes two days without a clean' },
+        { visits: 'Two a week', suits: 'Small teams under 10 people with a light kitchen load, or offices where staff work from home part of the week' },
+        { visits: 'One a week', suits: 'Very small offices or satellite sites, often with a mid-week bathroom and kitchen top-up added later' },
+      ],
+    },
+    cost: {
+      heading: 'What office cleaning costs in Adelaide',
+      intro:
+        'Office cleaning is usually priced as a fixed monthly amount rather than by the hour. These are the things that move the price for your office:',
+      factors: [
+        'Floor area, and how much of it is carpet compared with hard floor',
+        'The number of bathrooms and kitchens, which take the most time per visit',
+        'How many cleans a week you book',
+        'How many people use the space each day',
+        'Whether cleans happen after hours, early morning or on weekends',
+        'Building access, such as loading dock times, lift bookings and parking',
+        'Add-ons such as carpet steam cleaning, hard-floor scrubbing or internal glass',
+      ],
+      close:
+        'We walk your floor for free, then send a written scope and one fixed monthly price. You pay that price whether a clean takes your team one hour or two.',
+    },
+    switching: {
+      heading: 'Switching office cleaners without a gap',
+      intro:
+        'Most offices that call us already have a cleaner and are tired of chasing them. Changing over is simpler than it sounds:',
+      steps: [
+        'Check the notice period in your current cleaning agreement so you know your end date.',
+        'Book a free walkthrough with us, ideally while your current cleaner is still in place.',
+        'We send a written scope and a fixed monthly price for you to compare like for like.',
+        'Once you agree, we arrange keys or swipe cards and alarm codes, and plan the first clean for the day after your old cleaner finishes.',
+        'Your first few cleans are supervised, and you get the photo checklist from the very first visit.',
+      ],
+    },
   },
 
   /* ── Childcare ──────────────────────────────────────────── */

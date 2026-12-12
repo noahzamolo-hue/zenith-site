@@ -45,6 +45,61 @@ const differences = [
   },
 ]
 
+const everyVisit = [
+  'Bins emptied and liners replaced, recycling taken to your bins',
+  'Bathrooms cleaned and disinfected, consumables restocked from your supply',
+  'Kitchens and break-out areas: benches, sinks and appliance fronts',
+  'High-touch points: door handles, switches, rails, lift buttons and shared equipment',
+  'Floors vacuumed and mopped, entry mats shaken out',
+  'Glass entry doors and reception areas spot cleaned',
+]
+
+const periodic = [
+  'Carpet steam cleaning',
+  'Hard-floor scrubbing',
+  'Internal glass and partitions',
+  'High dusting, vents and skirting boards',
+  'Detailed kitchen and appliance cleans',
+  'Builders and fit-out cleans before you move in',
+]
+
+const choosingQuestions = [
+  {
+    q: 'Will I get a written scope?',
+    why: 'Without one, nobody can say what was meant to be cleaned when something is missed. Ask for every room and task in writing, with how often each is done.',
+  },
+  {
+    q: 'Will the same people clean my site?',
+    why: 'Rotating crews are the most common reason standards slip. Ask who your regular team will be and who supervises them.',
+  },
+  {
+    q: 'How will I know each clean happened?',
+    why: 'Sign-in sheets prove someone arrived, not what they did. Ask whether you get a checklist or photos after each visit.',
+  },
+  {
+    q: 'What happens when something is missed?',
+    why: 'Ask how fast it gets fixed and whether you pay for the return visit.',
+  },
+  {
+    q: 'Can I see your insurance certificate?',
+    why: 'A cleaner working on your premises should hold public liability insurance and be able to send the certificate before they start.',
+  },
+  {
+    q: 'What notice do I need to give?',
+    why: 'Read the agreement before you sign so you know how to leave if the standard drops.',
+  },
+]
+
+const costFactors = [
+  'Floor area and the type of flooring',
+  'The number of bathrooms, kitchens and change rooms',
+  'How many cleans a week you need',
+  'How busy the site is each day',
+  'After-hours, early-morning or weekend timing',
+  'Industry rules, such as childcare hygiene standards',
+  'Periodic extras such as carpet steam cleaning or floor scrubbing',
+]
+
 const hubFaqs = [
   {
     q: 'How much does commercial cleaning cost in Adelaide?',
@@ -65,6 +120,18 @@ const hubFaqs = [
   {
     q: 'Do you bring your own products and equipment?',
     a: 'Yes. All cleaning products and equipment are supplied. Consumables such as toilet paper and hand towels are usually supplied by you and restocked by us each visit.',
+  },
+  {
+    q: 'How often should a commercial space be cleaned?',
+    a: 'Most offices book two to five cleans a week. Childcare centres, gyms and busy retail stores usually need a clean every day they open. Strata common areas are often cleaned once or twice a week. We recommend a frequency after the walkthrough, based on how many people use the site.',
+  },
+  {
+    q: 'What is the difference between commercial and house cleaning?',
+    a: 'Commercial cleaning is done to a written scope on a fixed schedule, usually after hours, with work health and safety, insurance and industry rules to meet. House cleaning companies generally clean homes during the day. We only clean businesses and clinics.',
+  },
+  {
+    q: 'What happens at the free walkthrough?',
+    a: 'We spend about 30 minutes walking your site with you, noting floor types, bathrooms, kitchens, access and anything you are unhappy with now. Then we send a written scope and a fixed monthly price.',
   },
   {
     q: 'Which areas of Adelaide do you cover?',
@@ -162,7 +229,11 @@ export default function CommercialCleaningHub() {
           </p>
           <p className="text-base leading-relaxed" style={{ color: '#4A5568' }}>
             Choose your industry below to see exactly what we clean, how often, and what the rules in that industry
-            expect.
+            expect. Most enquiries we get are for{' '}
+            <Link href="/commercial-cleaning/office-cleaning" className="font-semibold underline" style={{ color: '#2A7FBC' }}>
+              office cleaning in Adelaide
+            </Link>
+            , so start there if that is you.
           </p>
         </div>
       </section>
@@ -245,6 +316,106 @@ export default function CommercialCleaningHub() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* What a commercial clean includes */}
+      <section className="py-20" style={{ backgroundColor: '#F7F9FC' }}>
+        <div className="max-w-5xl mx-auto px-6 lg:px-10">
+          <h2
+            className="text-2xl md:text-3xl font-bold mb-3"
+            style={{ color: '#0D1F3C', fontFamily: 'var(--font-playfair), Georgia, serif' }}
+          >
+            What a commercial clean includes
+          </h2>
+          <p className="text-base leading-relaxed mb-10 max-w-3xl" style={{ color: '#4A5568' }}>
+            Every site gets its own written scope. Most start from these regular tasks, with periodic work added
+            where it is needed.
+          </p>
+          <div className="grid md:grid-cols-2 gap-6">
+            {[
+              { title: 'Every visit', items: everyVisit },
+              { title: 'Periodic extras', items: periodic },
+            ].map(group => (
+              <div key={group.title} className="rounded-xl p-7" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(13,31,60,0.07)' }}>
+                <h3 className="text-sm font-bold uppercase tracking-wider mb-5" style={{ color: '#2A7FBC' }}>
+                  {group.title}
+                </h3>
+                <ul className="space-y-3">
+                  {group.items.map(item => (
+                    <li key={item} className="flex gap-3 items-start text-sm leading-relaxed" style={{ color: '#0D1F3C' }}>
+                      <Check size={15} className="shrink-0 mt-0.5" style={{ color: '#1F7A5C' }} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Choosing a cleaner */}
+      <section className="py-20" style={{ backgroundColor: '#ffffff' }}>
+        <div className="max-w-5xl mx-auto px-6 lg:px-10">
+          <h2
+            className="text-2xl md:text-3xl font-bold mb-3"
+            style={{ color: '#0D1F3C', fontFamily: 'var(--font-playfair), Georgia, serif' }}
+          >
+            How to choose a commercial cleaner in Adelaide
+          </h2>
+          <p className="text-base leading-relaxed mb-10 max-w-3xl" style={{ color: '#4A5568' }}>
+            Ask any cleaner you are considering these six questions, us included. The answers tell you more than the
+            price does.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {choosingQuestions.map(c => (
+              <div key={c.q} className="rounded-xl p-6" style={{ backgroundColor: '#F7F9FC', border: '1px solid rgba(13,31,60,0.07)' }}>
+                <h3 className="text-sm font-bold mb-2" style={{ color: '#0D1F3C' }}>
+                  {c.q}
+                </h3>
+                <p className="text-sm leading-relaxed" style={{ color: '#6B7A8D' }}>
+                  {c.why}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Cost */}
+      <section className="py-20" style={{ backgroundColor: '#F7F9FC' }}>
+        <div className="max-w-3xl mx-auto px-6 lg:px-10">
+          <h2
+            className="text-2xl md:text-3xl font-bold mb-4"
+            style={{ color: '#0D1F3C', fontFamily: 'var(--font-playfair), Georgia, serif' }}
+          >
+            What commercial cleaning costs in Adelaide
+          </h2>
+          <p className="text-base leading-relaxed mb-6" style={{ color: '#4A5568' }}>
+            Commercial cleaning is best priced as a fixed monthly amount, so you are not paying for slow work by the
+            hour. These are the things that set the price for your site:
+          </p>
+          <ul className="space-y-3 mb-6">
+            {costFactors.map(f => (
+              <li key={f} className="flex gap-3 items-start text-sm leading-relaxed" style={{ color: '#0D1F3C' }}>
+                <Check size={15} className="shrink-0 mt-0.5" style={{ color: '#1F7A5C' }} />
+                {f}
+              </li>
+            ))}
+          </ul>
+          <p className="text-base leading-relaxed mb-8" style={{ color: '#4A5568' }}>
+            We walk your site for free and send one fixed monthly price with a written scope, so you can compare us
+            like for like with your current cleaner.
+          </p>
+          <a
+            href="#enquire"
+            className="inline-flex items-center gap-2 text-white font-semibold px-6 py-3 rounded-lg text-sm"
+            style={{ backgroundColor: '#2A7FBC' }}
+          >
+            Book a free walkthrough
+            <ArrowRight size={15} />
+          </a>
         </div>
       </section>
 

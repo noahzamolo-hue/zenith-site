@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { business } from '@/lib/business'
 import { locations } from '@/lib/locations'
 
@@ -10,7 +11,15 @@ export default function AreasServed({ label }: { label: string }) {
         </h2>
         <p className="text-sm leading-relaxed" style={{ color: '#6B7A8D' }}>
           We work across metropolitan Adelaide and the Adelaide Hills, including{' '}
-          {locations.map(l => l.suburb).join(', ')}. Not sure if we cover your area? Call {business.phoneDisplay}.
+          {locations.map((l, i) => (
+            <span key={l.slug}>
+              {i > 0 && ', '}
+              <Link href={`/locations/${l.slug}`} className="underline decoration-dotted underline-offset-2 hover:text-[#2A7FBC]">
+                {l.suburb}
+              </Link>
+            </span>
+          ))}
+          . Not sure if we cover your area? Call {business.phoneDisplay}.
         </p>
       </div>
     </section>

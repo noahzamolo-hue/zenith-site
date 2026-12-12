@@ -8,6 +8,7 @@ import FaqList from '@/components/commercial/FaqList'
 import EnquirySection from '@/components/contact/EnquirySection'
 import { business, BUSINESS_ID } from '@/lib/business'
 import AreasServed from '@/components/commercial/AreasServed'
+import VerticalDeepDive from '@/components/commercial/VerticalDeepDive'
 
 const BASE = 'https://zenithfacilitymanagement.com.au'
 
@@ -213,6 +214,8 @@ export default async function VerticalPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <VerticalDeepDive v={v} />
 
       <HowItWorks />
 
