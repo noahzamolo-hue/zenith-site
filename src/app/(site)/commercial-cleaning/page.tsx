@@ -11,7 +11,7 @@ import AreasServed from '@/components/commercial/AreasServed'
 const BASE = 'https://zenithfacilitymanagement.com.au'
 const url = `${BASE}/commercial-cleaning`
 
-const title = 'Commercial Cleaning Adelaide | Commercial Cleaners for Every Industry'
+const title = 'Commercial Cleaning Adelaide | Zenith Facility Management'
 const description =
   'Commercial cleaning across Adelaide for offices, childcare, schools, gyms, retail, strata, warehouses and builders cleans. Same team every visit, photo-checked cleans, fixed monthly price.'
 
@@ -229,11 +229,11 @@ export default function CommercialCleaningHub() {
           </p>
           <p className="text-base leading-relaxed" style={{ color: '#4A5568' }}>
             Choose your industry below to see exactly what we clean, how often, and what the rules in that industry
-            expect. Most enquiries we get are for{' '}
+            expect. If you run an office, start with our page on{' '}
             <Link href="/commercial-cleaning/office-cleaning" className="font-semibold underline" style={{ color: '#2A7FBC' }}>
               office cleaning in Adelaide
             </Link>
-            , so start there if that is you.
+            .
           </p>
         </div>
       </section>

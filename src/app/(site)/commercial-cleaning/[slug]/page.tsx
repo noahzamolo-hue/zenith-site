@@ -26,7 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!v) return {}
   const url = `${BASE}/commercial-cleaning/${slug}`
   return {
-    title: v.metaTitle,
+    // Keep the title short enough to show in full in search results: main keyword, then the brand.
+    title: { absolute: `${v.metaTitle.split(' | ')[0]} | Zenith Facility Management` },
     description: v.metaDescription,
     alternates: { canonical: url },
     openGraph: { title: v.metaTitle, description: v.metaDescription, url },
