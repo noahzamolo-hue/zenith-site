@@ -99,6 +99,17 @@ export default function ClinicTypesGrid() {
             </motion.div>
           ))}
         </div>
+        <p className="mt-10 text-sm leading-relaxed" style={{ color: "#4A5568" }}>
+          We also clean beyond clinics, including{" "}
+          <Link href="/commercial-cleaning/childcare-cleaning" className="font-semibold underline underline-offset-2" style={{ color: "#2A7FBC" }}>
+            childcare and early learning centres
+          </Link>
+          , offices, schools and gyms.{" "}
+          <Link href="/commercial-cleaning" className="font-semibold underline underline-offset-2" style={{ color: "#2A7FBC" }}>
+            See all commercial cleaning
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );
