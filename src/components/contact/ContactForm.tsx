@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Script from "next/script";
 import { Send } from "lucide-react";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { business } from "@/lib/business";
@@ -265,8 +264,6 @@ export default function ContactForm({
 
   if (submitted) {
     const booking = business.walkthroughBookingUrl;
-    // GHL's embed id is the last part of the booking link
-    const bookingId = booking ? booking.split("/").pop() || "booking" : "";
     return (
       <div
         ref={thankYouRef}
@@ -312,22 +309,17 @@ export default function ContactForm({
             >
               Open the booking page
             </a>
-            {/* GHL's embed script sizes the calendar to its content */}
+            {/* Plain iframe with a fixed height. GHL's embed script hid it on phones. */}
             <iframe
               src={booking}
-              id={`${bookingId}_${source}`}
               title="Book your free compliance walkthrough"
-              scrolling="no"
-              className="w-full mt-4 rounded-xl"
+              className="block self-stretch w-full mt-4 rounded-xl h-[900px] sm:h-[760px]"
               style={{
                 width: "100%",
-                minHeight: 720,
                 border: "1px solid rgba(13,31,60,0.08)",
                 backgroundColor: "white",
-                overflow: "hidden",
               }}
             />
-            <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="afterInteractive" />
           </>
         )}
       </div>
