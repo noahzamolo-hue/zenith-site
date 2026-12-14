@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Script from "next/script";
 import { Send } from "lucide-react";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { business } from "@/lib/business";
@@ -137,6 +138,11 @@ export default function ContactForm({
   useEffect(() => {
     startedAt.current = Date.now();
   }, []);
+  // After sending, bring the thank-you panel and booking calendar into view
+  const thankYouRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (submitted) thankYouRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [submitted]);
   const [honeypot, setHoneypot] = useState("");
   const [focused, setFocused] = useState<string | null>(null);
 
@@ -258,9 +264,15 @@ export default function ContactForm({
   );
 
   if (submitted) {
+    const booking = business.walkthroughBookingUrl;
+    // GHL's embed id is the last part of the booking link
+    const bookingId = booking ? booking.split("/").pop() || "booking" : "";
     return (
       <div
-        className="rounded-2xl p-12 flex flex-col items-center justify-center text-center min-h-64"
+        ref={thankYouRef}
+        className={`rounded-2xl flex flex-col items-center justify-center text-center min-h-64 ${
+          booking ? "p-4 sm:p-6" : "p-12"
+        }`}
         style={{
           backgroundColor: "#F7F9FC",
           border: "1px solid rgba(13,31,60,0.07)",
@@ -289,14 +301,34 @@ export default function ContactForm({
             ? "Skip the back-and-forth: pick a walkthrough time that suits you below."
             : "We'll be in touch within one business day to confirm your walkthrough time."}
         </p>
-        {business.walkthroughBookingUrl && (
-          <iframe
-            src={business.walkthroughBookingUrl}
-            title="Book your free compliance walkthrough"
-            className="w-full mt-6 rounded-xl"
-            style={{ minHeight: 640, border: "1px solid rgba(13,31,60,0.08)", backgroundColor: "white" }}
-            loading="lazy"
-          />
+        {booking && (
+          <>
+            <a
+              href={booking}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 text-sm font-semibold underline"
+              style={{ color: "#2A7FBC" }}
+            >
+              Open the booking page
+            </a>
+            {/* GHL's embed script sizes the calendar to its content */}
+            <iframe
+              src={booking}
+              id={`${bookingId}_${source}`}
+              title="Book your free compliance walkthrough"
+              scrolling="no"
+              className="w-full mt-4 rounded-xl"
+              style={{
+                width: "100%",
+                minHeight: 720,
+                border: "1px solid rgba(13,31,60,0.08)",
+                backgroundColor: "white",
+                overflow: "hidden",
+              }}
+            />
+            <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="afterInteractive" />
+          </>
         )}
       </div>
     );
