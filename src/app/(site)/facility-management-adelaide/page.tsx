@@ -12,7 +12,7 @@ const url = `${BASE}/facility-management-adelaide`
 
 const title = 'Facility Management Adelaide: Cleaning Services | Zenith'
 const description =
-  'Zenith Facility Management looks after the cleaning side of facility management in Adelaide: a written scope, the same team, photo reports and maintenance issues flagged.'
+  'Zenith Facility Management is a cleaning company for Adelaide facilities: a written scope, the same team every visit, a photo report after each clean and one fixed price.'
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -40,7 +40,7 @@ const weManage = [
   },
   {
     title: 'A report after every visit',
-    detail: 'A photo checklist shows what was cleaned, and anything we notice on site, such as a leak, a damaged tile or a broken fitting, is flagged for you.',
+    detail: 'A photo checklist shows what was cleaned in each room, so you can see the work was done without walking the site yourself.',
   },
   {
     title: 'One contact for the whole site',
@@ -55,7 +55,7 @@ const weManage = [
 const faqs = [
   {
     q: 'Is Zenith a full facility management company?',
-    a: 'We manage the cleaning side of your facility: regular and periodic cleaning, consumables and reporting. We do not carry out trades such as electrical, plumbing or air conditioning work, but we flag maintenance issues we find during each clean so you can send the right trade.',
+    a: 'No. Zenith is cleaning only. We look after the cleaning of your facility: regular and periodic cleaning, consumables restocked from your supply, and a report after every clean.',
   },
   {
     q: 'What kinds of facilities do you look after?',
@@ -148,14 +148,12 @@ export default function FacilityManagementAdelaide() {
             a contractor arrives after hours, and nobody can say what was done until something is missed.
           </p>
           <p className="text-base leading-relaxed mb-5" style={body}>
-            Zenith manages cleaning the way a facility manager would want it run. Every site has a written scope, a
-            calendar for periodic work, the same team on every visit and a photo report after each clean. If our
-            cleaners notice a leak, a damaged floor or a broken fitting, it goes in the report so you can send the
-            right trade.
+            Zenith runs cleaning the way a facility manager would want it run. Every site has a written scope, a
+            calendar for periodic work, the same team on every visit and a photo report after each clean.
           </p>
           <p className="text-base leading-relaxed" style={body}>
-            We do not carry out trades such as electrical or plumbing work. We look after the cleaning so you have one
-            less contractor to chase. See our page on{' '}
+            Zenith is a cleaning company only, so we look after the cleaning and you have one less contractor to
+            chase. See our page on{' '}
             <Link href="/commercial-cleaning" className="font-semibold underline" style={link}>
               commercial cleaning in Adelaide
             </Link>{' '}
