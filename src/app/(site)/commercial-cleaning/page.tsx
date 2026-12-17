@@ -406,7 +406,11 @@ export default function CommercialCleaningHub() {
           </ul>
           <p className="text-base leading-relaxed mb-8" style={{ color: '#4A5568' }}>
             We walk your site for free and send one fixed monthly price with a written scope, so you can compare us
-            like for like with your current cleaner.
+            like for like with your current cleaner. For typical Adelaide price ranges, read our{' '}
+            <Link href="/guides/commercial-cleaning-cost-adelaide" className="font-semibold underline" style={{ color: '#2A7FBC' }}>
+              guide to commercial cleaning costs in Adelaide
+            </Link>
+            .
           </p>
           <a
             href="#enquire"

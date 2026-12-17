@@ -119,11 +119,11 @@ export default function AboutPage() {
                   fontFamily: "var(--font-playfair), Georgia, serif",
                 }}
               >
-                Practices were being
+                Twenty years in cleaning,
                 <br />
-                let down — we decided
+                and one problem I
                 <br />
-                to do something about it
+                kept seeing
               </motion.h2>
               <motion.div
                 variants={fadeUp}
@@ -135,11 +135,21 @@ export default function AboutPage() {
                 style={{ color: "#6B7A8D" }}
               >
                 <p>
-                  I started Zenith because I kept seeing the same problem: medical
-                  clinics weren&apos;t actually following compliance procedures, and most
-                  weren&apos;t prepared for what happens when an audit arrives. They were
-                  relying on general cleaning contractors who had no understanding of
-                  what RACGP accreditation actually requires.
+                  I ran a carpet cleaning business for 20 years. Then I noticed a
+                  huge problem in commercial cleaning: the quality, consistency and
+                  reliability just weren&apos;t there.
+                </p>
+                <p>
+                  So I started Zenith: a commercial cleaning company built around a
+                  premium service that&apos;s tracked with real cleaning KPIs. Our
+                  cleaners are highly vetted and properly trained, and our clients get
+                  the metrics and proof that a top-quality clean was done, not just
+                  someone telling them it was.
+                </p>
+                <p>
+                  We also make sure every facility we look after is fully compliant,
+                  with cleaning procedures that follow the compliance rules for that
+                  industry.
                 </p>
                 <p>
                   The gap wasn&apos;t just about cleanliness — it was about documentation.
@@ -152,8 +162,8 @@ export default function AboutPage() {
                   auditor walks in.
                 </p>
                 <p>
-                  That&apos;s Zenith. Compliance shouldn&apos;t be something you scramble for
-                  — it should already be done.
+                  The goal is simple: cleaning results our clients can actually see,
+                  smell and feel.
                 </p>
               </motion.div>
             </div>

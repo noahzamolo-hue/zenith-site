@@ -48,6 +48,8 @@ export interface CommercialVertical {
   frequencies?: { heading: string; rows: { visits: string; suits: string }[] }
   cost?: { heading: string; intro: string; factors: string[]; close: string }
   switching?: { heading: string; intro: string; steps: string[] }
+  /** A buyer guide that supports this page. */
+  guide?: { slug: string; text: string; label: string }
 }
 
 export const commercialVerticals: CommercialVertical[] = [
@@ -63,13 +65,18 @@ export const commercialVerticals: CommercialVertical[] = [
       'commercial office cleaning Adelaide',
       'office cleaning services Adelaide',
     ],
-    metaTitle: 'Office Cleaning Adelaide | After-Hours Office Cleaners',
+    guide: {
+      slug: 'commercial-cleaning-cost-adelaide',
+      text: 'Comparing prices before you get quotes?',
+      label: 'Read our guide to office and commercial cleaning costs in Adelaide',
+    },
+    metaTitle: 'Office Cleaners Adelaide | After-Hours Office Cleaning',
     metaDescription:
-      'Office cleaning across Adelaide with the same team every visit, after-hours scheduling, photo-checked cleans and a 24-hour redo guarantee. Book a free walkthrough.',
+      'Office cleaners in Adelaide with the same team every visit, after-hours scheduling, photo-checked cleans and a 24-hour redo guarantee. Book a free walkthrough.',
     eyebrow: 'Adelaide Office Cleaning',
-    headline: 'Office Cleaning in Adelaide, Done the Same Way Every Night',
+    headline: 'Office Cleaners in Adelaide Who Clean the Same Way Every Night',
     subheadline:
-      'After-hours office cleaners who know your floor, check their own work and fix anything missed within 24 hours.',
+      'After-hours office cleaning in Adelaide by a team that knows your floor, checks its own work and fixes anything missed within 24 hours.',
     intro: [
       'Most offices change cleaners for the same reason: the first month is great, then standards slide. Bins get emptied but desks stop being wiped, the kitchen gets a quick once-over, and nobody notices until a client does. Zenith was built for medical clinics, where a missed surface is an accreditation problem, and we run every office the same way.',
       'Your office gets a written scope that lists every room and task, a dedicated team that cleans it on a fixed schedule, and a photo checklist after each visit so you can see what was done without walking the floor yourself.',
@@ -284,6 +291,11 @@ export const commercialVerticals: CommercialVertical[] = [
       'early learning centre cleaning Adelaide',
       'kindergarten cleaning Adelaide',
     ],
+    guide: {
+      slug: 'childcare-cleaning-checklist',
+      text: 'Checking your own routine first?',
+      label: 'Use our childcare cleaning checklist',
+    },
     metaTitle: 'Childcare Centre Cleaning Adelaide | Early Learning Cleaners',
     metaDescription:
       'Childcare and early learning centre cleaning in Adelaide, built around infection control and the National Quality Standard. Child-safe products, photo-checked cleans.',
@@ -388,9 +400,9 @@ export const commercialVerticals: CommercialVertical[] = [
     metaDescription:
       'School and campus cleaning across Adelaide for independent schools, colleges and training providers. After-hours cleans, screened staff, photo-checked work.',
     eyebrow: 'Adelaide School Cleaning',
-    headline: 'School and Campus Cleaning for Adelaide',
+    headline: 'School Cleaning in Adelaide, After the Bell',
     subheadline:
-      'Classrooms, toilets, staff rooms and gyms cleaned after the bell, by screened staff who follow your site rules.',
+      'School cleaning across Adelaide: classrooms, toilets, staff rooms and gyms cleaned after hours by screened staff who follow your site rules.',
     intro: [
       'A school is several buildings in one: classrooms, toilet blocks, a staff room, offices, a library, often a gym or hall and a canteen. Each needs a different level of cleaning, and the toilet blocks need the most attention of all.',
       'Zenith gives each area its own written task list and its own colour-coded equipment, so toilet equipment never ends up in a classroom. Every visit is photo-checked, which gives your business manager a record instead of a guess. We work with independent schools, colleges, kindergartens and training providers across Adelaide.',
@@ -484,9 +496,9 @@ export const commercialVerticals: CommercialVertical[] = [
     metaDescription:
       'Gym, fitness centre and studio cleaning in Adelaide. Equipment and change room disinfection, overnight cleans for 24/7 gyms, photo-checked work.',
     eyebrow: 'Adelaide Gym Cleaning',
-    headline: 'Gym and Fitness Centre Cleaning in Adelaide',
+    headline: 'Gym Cleaning in Adelaide for Fitness Centres and Studios',
     subheadline:
-      'Equipment, mats and change rooms disinfected on a schedule that works around early classes and 24/7 members.',
+      'Gym cleaning across Adelaide: equipment, mats and change rooms disinfected on a schedule that works around early classes and 24/7 members.',
     intro: [
       'Members judge a gym by its change rooms and its equipment. Sweat on benches, a smelly mat store or a dirty shower is the kind of thing people mention when they cancel, and skin infections such as tinea and staph spread easily where people share damp surfaces.',
       'Zenith brings medical-grade habits to gyms: a written scope, colour-coded equipment so change room tools never touch the gym floor, disinfectants left on for the time the label requires, and a photo checklist after every visit. We clean commercial gyms, 24/7 clubs, CrossFit boxes, pilates and yoga studios across Adelaide.',
@@ -577,13 +589,13 @@ export const commercialVerticals: CommercialVertical[] = [
       'showroom cleaning Adelaide',
       'car dealership cleaning Adelaide',
     ],
-    metaTitle: 'Retail & Shop Cleaning Adelaide | Showroom Cleaners',
+    metaTitle: 'Retail Cleaning Adelaide | Shop & Showroom Cleaners',
     metaDescription:
       'Retail store, showroom and car dealership cleaning in Adelaide. Early-morning cleans before opening, glass and floor care, photo-checked work.',
     eyebrow: 'Adelaide Retail Cleaning',
-    headline: 'Retail, Shop and Showroom Cleaning in Adelaide',
+    headline: 'Retail Cleaning in Adelaide for Shops and Showrooms',
     subheadline:
-      'Floors, glass and fitting rooms ready before your doors open, every trading day.',
+      'Retail cleaning across Adelaide: floors, glass and fitting rooms ready before your doors open, every trading day.',
     intro: [
       'In retail, the store is part of the product. Smudged glass, dusty shelves and a grubby fitting room cost sales, and the busiest trading days are the ones that leave the biggest mess.',
       'Zenith cleans shops, showrooms and car dealerships before opening or after close, to a written scope that covers floors, glass, displays, fitting rooms, staff areas and bathrooms. Every clean is photo-checked, so an area manager can see the state of the store without visiting.',
@@ -677,9 +689,9 @@ export const commercialVerticals: CommercialVertical[] = [
     metaDescription:
       'Strata and common area cleaning for Adelaide apartment and office buildings. Lobbies, lifts, stairwells, bin rooms and car parks, with photo reports for your strata manager.',
     eyebrow: 'Adelaide Strata Cleaning',
-    headline: 'Strata and Common Area Cleaning in Adelaide',
+    headline: 'Strata Cleaning in Adelaide for Common Areas',
     subheadline:
-      'Lobbies, lifts, stairwells, bin rooms and car parks kept clean, with a photo report after every visit for your strata manager and committee.',
+      'Strata cleaning across Adelaide: lobbies, lifts, stairwells, bin rooms and car parks kept clean, with a photo report after every visit for your strata manager and committee.',
     intro: [
       'In a strata building, nobody owns the lobby but everyone notices it. Owners complain to the strata manager, the manager chases the cleaner, and without a record nobody can tell whether the clean happened at all.',
       'Zenith fixes that with a written common-area scope and a photo checklist after every visit, sent to whoever you nominate. Your strata manager can answer an owner\'s question in a minute, and the committee can see what it is paying for. We clean residential apartment blocks, mixed-use buildings and strata office complexes across Adelaide.',
@@ -857,6 +869,11 @@ export const commercialVerticals: CommercialVertical[] = [
   {
     slug: 'builders-cleaning',
     siteType: 'Other',
+    guide: {
+      slug: 'builders-clean-checklist',
+      text: 'Briefing a cleaner or checking one before handover?',
+      label: 'Use our builders clean checklist',
+    },
     name: 'Builders Cleaning Adelaide',
     shortName: 'Builders & Post-Construction',
     keywords: [
@@ -865,13 +882,13 @@ export const commercialVerticals: CommercialVertical[] = [
       'commercial builders cleaning Adelaide',
       'fit-out cleaning Adelaide',
     ],
-    metaTitle: 'Builders Cleaning Adelaide | Commercial Post-Construction Clean',
+    metaTitle: 'Builders Clean Adelaide | Commercial Post-Construction Cleaning',
     metaDescription:
-      'Commercial builders cleans and post-construction cleaning in Adelaide for fit-outs and new builds. Handover-ready cleans, dust control and photo sign-off.',
+      'Builders cleans in Adelaide for commercial fit-outs and new builds, with post-construction cleaning. Handover-ready cleans, dust control and photo sign-off.',
     eyebrow: 'Adelaide Builders Cleaning',
-    headline: 'Commercial Builders Cleans for Adelaide Fit-Outs and New Builds',
+    headline: 'Builders Clean in Adelaide for Fit-Outs and New Builds',
     subheadline:
-      'Handover-ready cleaning for builders, project managers and businesses moving into a new fit-out, with photo sign-off room by room.',
+      'A handover-ready builders clean for builders, project managers and businesses moving into a new fit-out, with photo sign-off room by room.',
     intro: [
       'A fit-out is not finished until it is clean enough to hand over. Construction dust settles for days, labels and paint marks are left on glass and fixtures, and the client\'s first walk-through is where defects get noticed.',
       'Zenith does commercial builders cleans for offices, clinics, shops and showrooms. We work in stages if needed, a rough clean after trades finish and a final clean before handover, and sign off each room with photos so the builder and client can see it is done. Because Zenith also cleans medical clinics, we know what a clinic fit-out needs before it can open to patients.',

@@ -35,7 +35,7 @@ export default function StepSpaceType({ data, onChange, onNext, onBack }: Props)
   return (
     <div className={`step ${visible ? 'visible' : ''}`}>
       <h2 className="question">What kind of space?</h2>
-      <p className="hint">Pick the closest match.</p>
+      <p className="hint">Pick the closest match. We clean commercial and medical sites only, not homes.</p>
 
       <div className="grid">
         {SPACE_TYPES.map((s, i) => (

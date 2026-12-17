@@ -6,6 +6,7 @@ import { sendGTMEvent } from "@next/third-parties/google";
 import { business } from "@/lib/business";
 import { captureAttribution, readAttribution } from "@/lib/attribution";
 import { locations } from "@/lib/locations";
+import { RESIDENTIAL } from "@/lib/residential";
 
 type FormState = {
   name: string;
@@ -54,6 +55,7 @@ export const SITE_TYPES = [
   "Retail",
   "Strata or body corporate",
   "Other",
+  RESIDENTIAL,
 ];
 
 const FREQUENCIES = [
@@ -144,6 +146,7 @@ export default function ContactForm({
   }, [submitted]);
   const [honeypot, setHoneypot] = useState("");
   const [focused, setFocused] = useState<string | null>(null);
+  const isResidential = form.siteType === RESIDENTIAL;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
@@ -153,7 +156,7 @@ export default function ContactForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (sending) return;
+    if (sending || isResidential) return;
     setSending(true);
     setFailed(false);
 
@@ -328,6 +331,13 @@ export default function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} className={narrow ? "space-y-4" : "space-y-5"}>
+      <p
+        className="text-sm rounded-lg px-4 py-3"
+        style={{ color: "#0D1F3C", backgroundColor: "rgba(42,127,188,0.08)", border: "1px solid rgba(42,127,188,0.2)" }}
+      >
+        <strong>Commercial and medical sites only.</strong> We don&apos;t clean houses, units or rental homes,
+        including end-of-lease cleans.
+      </p>
       {/* Row: Name + Practice */}
       <div className={rowClass}>
         <div>
@@ -492,6 +502,17 @@ export default function ContactForm({
         />
       </div>
 
+      {isResidential && (
+        <p
+          role="alert"
+          className="text-sm rounded-lg p-3"
+          style={{ color: "#9B1C1C", backgroundColor: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.25)" }}
+        >
+          Sorry, we only clean businesses and clinics, so we can&apos;t quote for a home. A residential cleaning
+          company will be the right fit for you.
+        </p>
+      )}
+
       {failed && (
         <p
           role="alert"
@@ -505,7 +526,7 @@ export default function ContactForm({
 
       <button
         type="submit"
-        disabled={sending}
+        disabled={sending || isResidential}
         className="w-full flex items-center justify-center gap-2.5 text-white font-semibold py-4 rounded-xl text-base tracking-wide transition-all duration-200 hover:opacity-90 active:scale-98"
         style={{ backgroundColor: "#2A7FBC" }}
       >

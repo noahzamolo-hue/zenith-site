@@ -8,6 +8,8 @@ import { locations } from "@/lib/locations";
 const navLinks = [
   { label: "Medical Cleaning", href: "/services" },
   { label: "Commercial Cleaning", href: "/commercial-cleaning" },
+  { label: "Cleaning Company Adelaide", href: "/cleaning-companies-adelaide" },
+  { label: "Facility Management", href: "/facility-management-adelaide" },
   { label: "About", href: "/about" },
   { label: "Guides", href: "/guides" },
   { label: "Contact", href: "/contact" },

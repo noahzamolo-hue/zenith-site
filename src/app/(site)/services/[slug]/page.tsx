@@ -299,6 +299,13 @@ export default async function ClinicTypePage({ params }: Props) {
                   {c.shortName}
                 </Link>
               ))}
+            <Link
+              href="/commercial-cleaning"
+              className="text-sm px-4 py-2 rounded-full transition-colors duration-200"
+              style={{ backgroundColor: '#0D1F3C', border: '1px solid #0D1F3C', color: '#ffffff' }}
+            >
+              Commercial cleaning
+            </Link>
           </div>
         </div>
       </section>

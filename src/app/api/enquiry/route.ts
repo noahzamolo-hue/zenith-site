@@ -15,6 +15,8 @@
    so nothing stops working.
    ───────────────────────────────────────────────────────────── */
 
+import { RESIDENTIAL } from '@/lib/residential'
+
 const LEGACY_WEBHOOK =
   'https://services.leadconnectorhq.com/hooks/SLfn8Ix92WDxEmw7dvCR/webhook-trigger/522f2d40-524b-41f0-9f84-40509f83cc58'
 
@@ -96,6 +98,10 @@ export async function POST(request: Request) {
   const practice = str(body.practice)
   if (!name || !practice || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return Response.json({ ok: false, error: 'missing_fields' }, { status: 400 })
+  }
+  if (str(body.siteType, 60) === RESIDENTIAL) {
+    // We don't clean homes; the form already blocks this, so keep it out of GHL too
+    return Response.json({ ok: false, error: 'residential' }, { status: 422 })
   }
   const message = str(body.message, MAX_FIELD)
   if (/(https?:\/\/[^\s]+[\s\S]*){3,}/i.test(message)) {
