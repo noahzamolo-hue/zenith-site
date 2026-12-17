@@ -869,6 +869,11 @@ export const commercialVerticals: CommercialVertical[] = [
   {
     slug: 'builders-cleaning',
     siteType: 'Other',
+    guide: {
+      slug: 'builders-clean-checklist',
+      text: 'Briefing a cleaner or checking one before handover?',
+      label: 'Use our builders clean checklist',
+    },
     name: 'Builders Cleaning Adelaide',
     shortName: 'Builders & Post-Construction',
     keywords: [

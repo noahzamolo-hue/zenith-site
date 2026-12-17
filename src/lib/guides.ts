@@ -70,9 +70,9 @@ export const guides: Guide[] = [
   },
   {
     slug: 'commercial-cleaning-cost-adelaide',
-    title: 'What Commercial Cleaning Costs in Adelaide (2026)',
+    title: 'Commercial and Office Cleaning Cost in Adelaide (2026)',
     description:
-      'Typical Adelaide prices for office and commercial cleaning by the hour, by the square metre and by the month, what moves the price, and how to compare quotes fairly.',
+      'What commercial and office cleaning costs in Adelaide: typical prices by the hour, by the square metre and by the month, what moves the price, and how to compare quotes fairly.',
     category: 'Pricing',
     readMinutes: 6,
     datePublished: '2026-12-17',
@@ -90,6 +90,18 @@ export const guides: Guide[] = [
     datePublished: '2026-12-17',
     dateModified: '2026-12-17',
     relatedServices: ['childcare-cleaning', 'school-cleaning'],
+    audience: 'commercial',
+  },
+  {
+    slug: 'builders-clean-checklist',
+    title: 'Builders Clean Checklist for Adelaide Commercial Fit-Outs',
+    description:
+      'A stage-by-stage builders clean checklist for Adelaide offices, clinics and shops: the rough clean, the final clean before handover, and how to keep construction dust safe.',
+    category: 'Compliance',
+    readMinutes: 6,
+    datePublished: '2026-12-18',
+    dateModified: '2026-12-18',
+    relatedServices: ['builders-cleaning', 'office-cleaning'],
     audience: 'commercial',
   },
 ]

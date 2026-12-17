@@ -6,9 +6,9 @@ import { getGuideBySlug } from '@/lib/guides'
 const guide = getGuideBySlug('commercial-cleaning-cost-adelaide')!
 
 export const metadata: Metadata = {
-  title: { absolute: 'Commercial Cleaning Cost Adelaide (2026) | Zenith Facility Management' },
+  title: { absolute: 'Commercial & Office Cleaning Cost Adelaide (2026) | Zenith' },
   description:
-    'Typical Adelaide commercial cleaning prices by the hour, square metre and month, what moves the price, and how to compare quotes fairly. Free walkthrough.',
+    'Commercial and office cleaning costs in Adelaide for 2026: typical prices by the hour, square metre and month, what moves the price, and how to compare quotes.',
   alternates: { canonical: `https://zenithfacilitymanagement.com.au/guides/${guide.slug}` },
   openGraph: { title: guide.title, description: guide.description, type: 'article' },
 }
@@ -30,7 +30,7 @@ export default function Page() {
       </p>
 
       <h2 className="text-2xl md:text-3xl font-bold pt-4" style={h2Style}>
-        Typical Adelaide prices in 2026
+        Commercial cleaning cost in Adelaide in 2026
       </h2>
 
       <p>
@@ -48,6 +48,18 @@ export default function Page() {
           <strong style={strong}>By the square metre:</strong> a regular office contract with three to five cleans a
           week runs from about $2.20 to $5.16 per square metre a month, with $3.41 typical.
         </li>
+      </ul>
+
+      <h2 className="text-2xl md:text-3xl font-bold pt-4" style={h2Style}>
+        Office cleaning cost in Adelaide
+      </h2>
+
+      <p>
+        Most office cleaning in Adelaide is priced as a monthly amount. The same guide gives these typical figures for
+        offices, depending on size and how often they are cleaned:
+      </p>
+
+      <ul className="list-disc pl-6 space-y-3">
         <li>
           <strong style={strong}>Small office, once a week:</strong> an office under 100 square metres typically costs
           around $345 a month, within a range of $215 to $520.
