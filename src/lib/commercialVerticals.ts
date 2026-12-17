@@ -48,6 +48,8 @@ export interface CommercialVertical {
   frequencies?: { heading: string; rows: { visits: string; suits: string }[] }
   cost?: { heading: string; intro: string; factors: string[]; close: string }
   switching?: { heading: string; intro: string; steps: string[] }
+  /** A buyer guide that supports this page. */
+  guide?: { slug: string; text: string; label: string }
 }
 
 export const commercialVerticals: CommercialVertical[] = [
@@ -63,6 +65,11 @@ export const commercialVerticals: CommercialVertical[] = [
       'commercial office cleaning Adelaide',
       'office cleaning services Adelaide',
     ],
+    guide: {
+      slug: 'commercial-cleaning-cost-adelaide',
+      text: 'Comparing prices before you get quotes?',
+      label: 'Read our guide to office and commercial cleaning costs in Adelaide',
+    },
     metaTitle: 'Office Cleaners Adelaide | After-Hours Office Cleaning',
     metaDescription:
       'Office cleaners in Adelaide with the same team every visit, after-hours scheduling, photo-checked cleans and a 24-hour redo guarantee. Book a free walkthrough.',
@@ -284,6 +291,11 @@ export const commercialVerticals: CommercialVertical[] = [
       'early learning centre cleaning Adelaide',
       'kindergarten cleaning Adelaide',
     ],
+    guide: {
+      slug: 'childcare-cleaning-checklist',
+      text: 'Checking your own routine first?',
+      label: 'Use our childcare cleaning checklist',
+    },
     metaTitle: 'Childcare Centre Cleaning Adelaide | Early Learning Cleaners',
     metaDescription:
       'Childcare and early learning centre cleaning in Adelaide, built around infection control and the National Quality Standard. Child-safe products, photo-checked cleans.',
@@ -857,6 +869,11 @@ export const commercialVerticals: CommercialVertical[] = [
   {
     slug: 'builders-cleaning',
     siteType: 'Other',
+    guide: {
+      slug: 'builders-clean-checklist',
+      text: 'Briefing a cleaner or checking one before handover?',
+      label: 'Use our builders clean checklist',
+    },
     name: 'Builders Cleaning Adelaide',
     shortName: 'Builders & Post-Construction',
     keywords: [
