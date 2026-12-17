@@ -45,6 +45,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...clinicPages,
     { url: `${base}/commercial-cleaning`, lastModified: COMMERCIAL_UPDATED, changeFrequency: 'monthly', priority: 0.9 },
     ...commercialPages,
+    { url: `${base}/facility-management-adelaide`, lastModified: new Date('2026-12-18'), changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${base}/cleaning-companies-adelaide`, lastModified: new Date('2026-12-18'), changeFrequency: 'monthly', priority: 0.9 },
     ...locationPages,
     { url: `${base}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.75 },
     ...guidePages,
