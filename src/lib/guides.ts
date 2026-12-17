@@ -8,6 +8,8 @@ export interface Guide {
   dateModified: string
   /** Service page slugs to link at the end of the guide. */
   relatedServices: string[]
+  /** Commercial guides link to /commercial-cleaning pages and use a commercial call to action. */
+  audience?: 'medical' | 'commercial'
 }
 
 export const guides: Guide[] = [
@@ -65,6 +67,30 @@ export const guides: Guide[] = [
     datePublished: '2026-06-10',
     dateModified: '2026-06-10',
     relatedServices: ['gp-practice', 'medical-centre'],
+  },
+  {
+    slug: 'commercial-cleaning-cost-adelaide',
+    title: 'What Commercial Cleaning Costs in Adelaide (2026)',
+    description:
+      'Typical Adelaide prices for office and commercial cleaning by the hour, by the square metre and by the month, what moves the price, and how to compare quotes fairly.',
+    category: 'Pricing',
+    readMinutes: 6,
+    datePublished: '2026-12-17',
+    dateModified: '2026-12-17',
+    relatedServices: ['office-cleaning', 'retail-cleaning', 'warehouse-cleaning'],
+    audience: 'commercial',
+  },
+  {
+    slug: 'childcare-cleaning-checklist',
+    title: 'Childcare Centre Cleaning Checklist: What the Rules Expect',
+    description:
+      'A room-by-room cleaning checklist for Adelaide childcare and early learning centres, based on the National Quality Standard and the NHMRC Staying Healthy guidelines.',
+    category: 'Compliance',
+    readMinutes: 7,
+    datePublished: '2026-12-17',
+    dateModified: '2026-12-17',
+    relatedServices: ['childcare-cleaning', 'school-cleaning'],
+    audience: 'commercial',
   },
 ]
 

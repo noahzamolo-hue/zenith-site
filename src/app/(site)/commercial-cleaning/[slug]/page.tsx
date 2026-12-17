@@ -218,6 +218,20 @@ export default async function VerticalPage({ params }: Props) {
 
       <VerticalDeepDive v={v} />
 
+      {v.guide && (
+        <section className="pb-4" style={{ backgroundColor: '#ffffff' }}>
+          <div className="max-w-4xl mx-auto px-6 lg:px-10">
+            <p className="text-sm" style={{ color: '#6B7A8D' }}>
+              {v.guide.text}{' '}
+              <Link href={`/guides/${v.guide.slug}`} className="font-semibold underline" style={{ color: '#2A7FBC' }}>
+                {v.guide.label}
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+      )}
+
       <HowItWorks />
 
       <FaqList heading={`${v.name}: common questions`} faqs={v.faqs} />
