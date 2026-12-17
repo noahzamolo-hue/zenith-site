@@ -104,9 +104,25 @@ export default function ClinicTypesGrid() {
           <Link href="/commercial-cleaning/childcare-cleaning" className="font-semibold underline underline-offset-2" style={{ color: "#2A7FBC" }}>
             childcare and early learning centres
           </Link>
-          , offices, schools and gyms.{" "}
+          , 
+          <Link href="/commercial-cleaning/office-cleaning" className="font-semibold underline underline-offset-2" style={{ color: "#2A7FBC" }}>
+            offices
+          </Link>
+          , 
+          <Link href="/commercial-cleaning/school-cleaning" className="font-semibold underline underline-offset-2" style={{ color: "#2A7FBC" }}>
+            schools
+          </Link> 
+          and 
+          <Link href="/commercial-cleaning/gym-cleaning" className="font-semibold underline underline-offset-2" style={{ color: "#2A7FBC" }}>
+            gyms
+          </Link>
+          . 
           <Link href="/commercial-cleaning" className="font-semibold underline underline-offset-2" style={{ color: "#2A7FBC" }}>
             See all commercial cleaning
+          </Link>
+          , or read why businesses choose us over other 
+          <Link href="/cleaning-companies-adelaide" className="font-semibold underline underline-offset-2" style={{ color: "#2A7FBC" }}>
+            cleaning companies in Adelaide
           </Link>
           .
         </p>

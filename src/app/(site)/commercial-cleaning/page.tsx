@@ -233,6 +233,14 @@ export default function CommercialCleaningHub() {
             <Link href="/commercial-cleaning/office-cleaning" className="font-semibold underline" style={{ color: '#2A7FBC' }}>
               office cleaning in Adelaide
             </Link>
+            . Comparing providers? See how to compare{' '}
+            <Link href="/cleaning-companies-adelaide" className="font-semibold underline" style={{ color: '#2A7FBC' }}>
+              cleaning companies in Adelaide
+            </Link>
+            , or how we look after cleaning for{' '}
+            <Link href="/facility-management-adelaide" className="font-semibold underline" style={{ color: '#2A7FBC' }}>
+              facility managers in Adelaide
+            </Link>
             .
           </p>
         </div>
@@ -409,6 +417,11 @@ export default function CommercialCleaningHub() {
             like for like with your current cleaner. For typical Adelaide price ranges, read our{' '}
             <Link href="/guides/commercial-cleaning-cost-adelaide" className="font-semibold underline" style={{ color: '#2A7FBC' }}>
               guide to commercial cleaning costs in Adelaide
+            </Link>
+            .{' '}
+            Moving into a new fit-out? Use our{' '}
+            <Link href="/guides/builders-clean-checklist" className="font-semibold underline" style={{ color: '#2A7FBC' }}>
+              builders clean checklist
             </Link>
             .
           </p>

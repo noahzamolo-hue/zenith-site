@@ -10,6 +10,7 @@ const navLinks = [
   { label: "Commercial Cleaning", href: "/commercial-cleaning" },
   { label: "Cleaning Company Adelaide", href: "/cleaning-companies-adelaide" },
   { label: "Facility Management", href: "/facility-management-adelaide" },
+  { label: "Cleaning Costs", href: "/guides/commercial-cleaning-cost-adelaide" },
   { label: "About", href: "/about" },
   { label: "Guides", href: "/guides" },
   { label: "Contact", href: "/contact" },
