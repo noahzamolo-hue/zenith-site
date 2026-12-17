@@ -4,9 +4,9 @@ import { ArrowRight, Clock } from 'lucide-react'
 import { guides } from '@/lib/guides'
 
 export const metadata: Metadata = {
-  title: 'Compliance Guides for Healthcare Practices',
+  title: 'Cleaning and Compliance Guides',
   description:
-    'Practical guides on medical cleaning compliance for Adelaide healthcare practices — RACGP requirements, colour-coded zones, audit preparation and documentation.',
+    'Practical cleaning guides for Adelaide healthcare practices and businesses: RACGP requirements, colour-coded zones, childcare cleaning and what commercial cleaning costs.',
   alternates: { canonical: 'https://zenithfacilitymanagement.com.au/guides' },
 }
 
@@ -29,12 +29,12 @@ export default function GuidesIndexPage() {
             className="text-white text-4xl md:text-5xl font-bold leading-[1.08] mb-5"
             style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
           >
-            Compliance guides for practice managers
+            Cleaning and compliance guides
           </h1>
           <p className="text-white/55 text-lg max-w-2xl leading-relaxed">
-            Plain-English answers to the cleaning and compliance questions your
-            accreditor will eventually ask. Written by the team that cleans to
-            these standards every night.
+            Plain-English answers to the cleaning and compliance questions that
+            practice managers, centre directors and business owners ask us.
+            Written by the team that cleans to these standards every night.
           </p>
         </div>
       </section>

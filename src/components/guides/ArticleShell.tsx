@@ -2,8 +2,10 @@ import Link from 'next/link'
 import { ArrowRight, Clock } from 'lucide-react'
 import type { Guide } from '@/lib/guides'
 import { getClinicBySlug } from '@/lib/clinicTypes'
+import { getVerticalBySlug } from '@/lib/commercialVerticals'
 
 export function ArticleShell({ guide, children }: { guide: Guide; children: React.ReactNode }) {
+  const commercial = guide.audience === 'commercial'
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -70,16 +72,18 @@ export function ArticleShell({ guide, children }: { guide: Guide; children: Reac
               </p>
               <div className="flex flex-wrap gap-3">
                 {guide.relatedServices.map(slug => {
-                  const clinic = getClinicBySlug(slug)
-                  if (!clinic) return null
+                  const vertical = commercial ? getVerticalBySlug(slug) : undefined
+                  const clinic = commercial ? undefined : getClinicBySlug(slug)
+                  const name = vertical?.name ?? clinic?.name
+                  if (!name) return null
                   return (
                     <Link
                       key={slug}
-                      href={`/services/${slug}`}
+                      href={vertical ? `/commercial-cleaning/${slug}` : `/services/${slug}`}
                       className="text-sm px-4 py-2 rounded-full"
                       style={{ border: '1px solid rgba(13,31,60,0.12)', color: '#0D1F3C' }}
                     >
-                      {clinic.name}
+                      {name}
                     </Link>
                   )
                 })}
@@ -95,19 +99,19 @@ export function ArticleShell({ guide, children }: { guide: Guide; children: Reac
               className="text-2xl font-bold text-white mb-3"
               style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
             >
-              Want a second set of eyes on your practice?
+              {commercial ? 'Want a fixed monthly price for your site?' : 'Want a second set of eyes on your practice?'}
             </h2>
             <p className="text-white/65 text-sm leading-relaxed max-w-md mx-auto mb-7">
-              Book a free compliance walkthrough — we assess every room against
-              your accreditation standard and hand you a written gap report,
-              whether or not you become a client.
+              {commercial
+                ? 'Book a free walkthrough. We look at every area with you and send a written scope with one fixed monthly price, so you can compare it with your current cleaner.'
+                : 'Book a free compliance walkthrough — we assess every room against your accreditation standard and hand you a written gap report, whether or not you become a client.'}
             </p>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2.5 font-semibold px-8 py-4 rounded-lg text-base tracking-wide transition-all duration-200 hover:opacity-90"
               style={{ backgroundColor: '#ffffff', color: '#0D1F3C' }}
             >
-              Book Free Compliance Walkthrough
+              {commercial ? 'Book a Free Walkthrough' : 'Book Free Compliance Walkthrough'}
               <ArrowRight size={17} />
             </Link>
           </div>
