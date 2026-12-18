@@ -120,8 +120,8 @@ export default function Navbar() {
                     <ChevronDown size={14} className={`transition-transform ${menu === label ? "rotate-180" : ""}`} />
                   </button>
                 </div>
-                {menu === label && (
-                  <div className="absolute left-0 top-full pt-3 z-10">
+                {/* Always in the page so search engines see the links; shown on hover or tap */}
+                <div className={`absolute left-0 top-full pt-3 z-10 ${menu === label ? "block" : "hidden"}`}>
                     <ul
                       className="w-64 rounded-xl py-2 max-h-[70vh] overflow-y-auto"
                       style={{ backgroundColor: "#0D1F3C", border: "1px solid rgba(255,255,255,0.1)", boxShadow: "0 12px 32px rgba(0,0,0,0.35)" }}
@@ -141,7 +141,6 @@ export default function Navbar() {
                       ))}
                     </ul>
                   </div>
-                )}
               </div>
             ) : (
               <Link
