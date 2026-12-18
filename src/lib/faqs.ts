@@ -59,6 +59,22 @@ export const homeFaqs: FaqItem[] = [
     a: 'Tell us and we come back within 24 hours to fix it at no charge. Every clean has a photo checklist, so it is clear what was done.',
   },
   {
+    q: 'Are your cleaners insured and vetted?',
+    a: 'Yes. Our cleaners are vetted and trained before they start, and we hold $20 million public liability insurance.',
+  },
+  {
+    q: 'Is there a lock-in contract?',
+    a: 'No. You see the written scope and fixed price before you agree to anything, and your first clean is free.',
+  },
+  {
+    q: 'How do I know the cleaning is being done?',
+    a: 'Every clean ends with a photo checklist, and you get a monthly report on how we are tracking.',
+  },
+  {
+    q: 'Do you supply products and consumables?',
+    a: 'We bring all cleaning products and equipment. Toilet paper, hand towels and soap usually come from your supply, and we restock them each visit.',
+  },
+  {
     q: 'Do you clean after hours?',
     a: 'Yes. Most cleans happen in the evening or early morning, around your staff and customers.',
   },
