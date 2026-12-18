@@ -2,11 +2,13 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 const types = [
-  { slug: "gp-practice", name: "GP Practices", standard: "RACGP GP4.1", detail: "Accreditation-ready documentation for general practice" },
-  { slug: "medical-centre", name: "Medical Centres", standard: "RACGP GP4.1", detail: "Multi-room zone mapping for high-volume centres" },
+  // image: placeholder photos, swap for Zenith's own site photos when ready
+  { slug: "gp-practice", name: "GP Practices", standard: "RACGP GP4.1", detail: "Accreditation-ready documentation for general practice", image: "/home/gp-practice.webp" },
+  { slug: "medical-centre", name: "Medical Centres", standard: "RACGP GP4.1", detail: "Multi-room zone mapping for high-volume centres", image: "/home/medical-centre.webp" },
   { slug: "specialist-clinic", name: "Specialist Clinics", standard: "RACGP + specialist standards", detail: "Procedure-room grade disinfection" },
   { slug: "day-surgery", name: "Day Surgeries", standard: "NSQHS Standard 3", detail: "Theatre terminal cleaning, surveyor-ready records" },
   { slug: "allied-health", name: "Allied Health", standard: "AHPRA aligned", detail: "Physio, chiro, psychology, OT, speech therapy" },
@@ -29,7 +31,7 @@ export default function ClinicTypesGrid() {
           className="text-xs font-bold tracking-[0.28em] uppercase mb-4"
           style={{ color: "#2A7FBC" }}
         >
-          Your Vertical, Your Standard
+          Medical and healthcare
         </motion.p>
         <motion.h2
           initial={{ opacity: 0, y: 8 }}
@@ -39,8 +41,8 @@ export default function ClinicTypesGrid() {
           className="text-3xl md:text-4xl lg:text-[42px] font-bold leading-[1.1] mb-4 max-w-2xl"
           style={{ color: "#0D1F3C", fontFamily: "var(--font-playfair), Georgia, serif" }}
         >
-          Every clinic type answers to a different standard.
-          <span style={{ color: "#2A7FBC" }}> We clean to all of them.</span>
+          Our specialty: every clinic type
+          <span style={{ color: "#2A7FBC" }}> cleaned to its own standard.</span>
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -50,8 +52,7 @@ export default function ClinicTypesGrid() {
           className="text-base mb-12 max-w-xl leading-relaxed"
           style={{ color: "#6B7A8D" }}
         >
-          Find your clinic type to see exactly what we do, which standard it
-          maps to, and how the documentation works.
+          Find your clinic type to see what we do and which standard applies.
         </motion.p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -65,33 +66,49 @@ export default function ClinicTypesGrid() {
             >
               <Link
                 href={`/services/${t.slug}`}
-                className="group flex flex-col h-full rounded-xl p-6 transition-all duration-200 hover:-translate-y-0.5"
+                className="group relative overflow-hidden flex flex-col h-full rounded-xl p-6 transition-all duration-200 hover:-translate-y-0.5"
                 style={{
-                  backgroundColor: "#ffffff",
+                  backgroundColor: t.image ? "#0D1F3C" : "#ffffff",
                   border: "1px solid rgba(13,31,60,0.08)",
                 }}
               >
+                {t.image && (
+                  <>
+                    <Image
+                      src={t.image}
+                      alt=""
+                      fill
+                      loading="lazy"
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div
+                      className="absolute inset-0"
+                      style={{ background: "linear-gradient(180deg, rgba(13,31,60,0.72) 0%, rgba(13,31,60,0.9) 100%)" }}
+                    />
+                  </>
+                )}
                 <span
-                  className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full w-fit mb-4"
+                  className="relative text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full w-fit mb-4"
                   style={{
-                    backgroundColor: "rgba(42,127,188,0.1)",
-                    color: "#2A7FBC",
+                    backgroundColor: t.image ? "rgba(255,255,255,0.15)" : "rgba(42,127,188,0.1)",
+                    color: t.image ? "#ffffff" : "#2A7FBC",
                   }}
                 >
                   {t.standard}
                 </span>
                 <span
-                  className="text-base font-bold mb-2 group-hover:text-[#2A7FBC] transition-colors"
-                  style={{ color: "#0D1F3C" }}
+                  className="relative text-base font-bold mb-2 group-hover:text-[#2A7FBC] transition-colors"
+                  style={{ color: t.image ? "#ffffff" : "#0D1F3C" }}
                 >
                   {t.name}
                 </span>
-                <span className="text-xs leading-relaxed mb-4" style={{ color: "#9CA3AF" }}>
+                <span className="relative text-xs leading-relaxed mb-4" style={{ color: t.image ? "rgba(255,255,255,0.8)" : "#9CA3AF" }}>
                   {t.detail}
                 </span>
                 <span
-                  className="mt-auto text-xs font-semibold flex items-center gap-1 group-hover:gap-2 transition-all"
-                  style={{ color: "#2A7FBC" }}
+                  className="relative mt-auto text-xs font-semibold flex items-center gap-1 group-hover:gap-2 transition-all"
+                  style={{ color: t.image ? "#7FC0EC" : "#2A7FBC" }}
                 >
                   See what&apos;s included <ArrowRight size={12} />
                 </span>

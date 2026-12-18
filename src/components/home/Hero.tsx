@@ -62,7 +62,7 @@ export default function Hero() {
               className="text-[11px] font-bold tracking-[0.3em] uppercase"
               style={{ color: "#2A7FBC" }}
             >
-              RACGP · NSQHS · ADA · NATA Aligned
+              Adelaide cleaning company · Healthcare grade
             </span>
             <div className="h-px w-8" style={{ backgroundColor: "#2A7FBC" }} />
           </motion.div>
@@ -73,9 +73,8 @@ export default function Hero() {
             className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-[56px] font-bold leading-[1.06] tracking-tight mb-7"
             style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
           >
-            Medical clinic cleaning in
-            <br />
-            <span style={{ color: "#2A7FBC" }}>Adelaide</span>, built for accreditation
+            Commercial cleaning in <span style={{ color: "#2A7FBC" }}>Adelaide</span>, done to
+            healthcare standards
           </h1>
 
           {/* Supporting copy */}
@@ -83,10 +82,8 @@ export default function Hero() {
             variants={item}
             className="text-white/70 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto lg:mx-0"
           >
-            GP practices, dental, allied health, specialists, day surgeries and
-            more — every vertical answers to a different accreditation body, and
-            we clean to yours. TGA-approved products, colour-coded zones, and
-            audit-ready documentation on every visit.
+            Medical clinics, offices, childcare, schools, gyms and more. One team,
+            a photo checklist after every clean, and a fixed monthly price.
           </motion.p>
 
           {/* CTAs */}
