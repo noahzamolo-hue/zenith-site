@@ -46,3 +46,32 @@ export const faqs: FaqItem[] = [
     a: 'After the compliance walkthrough and a signed agreement, we can typically begin within one to two weeks. We do a site induction with your Practice Manager before the first clean to confirm zone classifications, access arrangements, and any specific requirements.',
   },
 ]
+
+/* Home page questions: short, and true for every kind of site. The medical
+   pages keep the list above. */
+export const homeFaqs: FaqItem[] = [
+  {
+    q: 'What kinds of sites do you clean?',
+    a: 'Medical and dental clinics, offices, childcare centres, schools, gyms, aged care, shops, strata buildings, warehouses and builders cleans. We only clean businesses, not homes.',
+  },
+  {
+    q: 'What happens if something is missed?',
+    a: 'Tell us and we come back within 24 hours to fix it at no charge. Every clean has a photo checklist, so it is clear what was done.',
+  },
+  {
+    q: 'Do you clean after hours?',
+    a: 'Yes. Most cleans happen in the evening or early morning, around your staff and customers.',
+  },
+  {
+    q: 'Will we get the same cleaners every visit?',
+    a: 'Yes. You get a dedicated team and a supervisor you can call.',
+  },
+  {
+    q: 'How is pricing worked out?',
+    a: 'After a free walkthrough we send a written scope and one fixed monthly price. Our online estimate gives you a ballpark first.',
+  },
+  {
+    q: 'Which areas do you cover?',
+    a: `Metropolitan Adelaide and the Adelaide Hills. Call ${business.phoneDisplay} if you are not sure we cover your site.`,
+  },
+]

@@ -2,12 +2,12 @@ import type { Metadata } from 'next'
 import Hero from "@/components/home/Hero";
 
 export const metadata: Metadata = {
-  title: { absolute: 'Medical & Healthcare Cleaning Adelaide | Zenith Facility Management' },
-  description: "Compliance-grade cleaning for Adelaide's healthcare sector — GP practices, dental, allied health, specialists, day surgeries, pathology and radiology. Cleaned to your accreditation standard: RACGP, NSQHS, ADA, NATA. Book a free compliance walkthrough.",
+  title: { absolute: 'Commercial & Medical Cleaning Adelaide | Zenith Facility Management' },
+  description: "Adelaide cleaning company for medical clinics, offices, childcare, schools, gyms and more, cleaned to healthcare standards. Photo-checked cleans and a fixed monthly price.",
   alternates: { canonical: 'https://zenithfacilitymanagement.com.au' },
   openGraph: {
-    title: 'Zenith Facility Management | RACGP Compliant Medical Cleaning Adelaide',
-    description: 'Clinical-grade cleaning for Adelaide medical clinics. RACGP GP4.1 compliant, fully documented, audit-ready.',
+    title: 'Zenith Facility Management | Commercial & Medical Cleaning Adelaide',
+    description: 'Adelaide commercial cleaning done to healthcare standards. Photo-checked cleans, same team, fixed monthly price.',
     url: 'https://zenithfacilitymanagement.com.au',
     images: [{ url: '/logo.png', width: 96, height: 105, alt: 'Zenith Facility Management' }],
   },
@@ -16,10 +16,11 @@ import TrustStrip from "@/components/home/TrustStrip";
 import ProblemSection from "@/components/home/ProblemSection";
 import Comparison from "@/components/home/Comparison";
 import ComplianceProcess from "@/components/home/ComplianceProcess";
+import SectorTiles from "@/components/home/SectorTiles";
 import FAQ from "@/components/home/FAQ";
 import EnquirySection from "@/components/contact/EnquirySection";
 import ClinicTypesGrid from "@/components/home/ClinicTypesGrid";
-import { faqs } from "@/lib/faqs";
+import { homeFaqs as faqs } from "@/lib/faqs";
 
 export default function HomePage() {
   const faqSchema = {
@@ -40,14 +41,15 @@ export default function HomePage() {
       />
       <Hero />
       <TrustStrip />
+      <SectorTiles />
       <ProblemSection />
       <Comparison />
       <ClinicTypesGrid />
       <ComplianceProcess />
       <FAQ />
       <EnquirySection
-        heading="Ready to switch to a RACGP-compliant cleaner?"
-        intro="Book a free 30-minute compliance walkthrough. We visit your site, assess every room and give you a written report, whether you become a client or not."
+        heading="Ready for a cleaner you can check on?"
+        intro="Book a free 30-minute walkthrough. We look at every room and send a written scope and a fixed monthly price."
         source="home"
       />
     </>

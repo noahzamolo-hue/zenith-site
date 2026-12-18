@@ -8,12 +8,11 @@ const phases = [
   {
     number: "01",
     name: "Intake",
-    tagline: "We visit your practice",
+    tagline: "Free site walkthrough",
     Icon: ClipboardList,
     points: [
-      "Free, no-obligation consultation",
-      "Identify your RACGP accreditation cycle",
-      "Review your current cleaning schedule",
+      "Free, no-obligation walkthrough",
+      "We review your current cleaning schedule",
     ],
   },
   {
@@ -22,19 +21,19 @@ const phases = [
     tagline: "Room-by-room assessment",
     Icon: Search,
     points: [
-      "RACGP GP4.1 room-by-room walkthrough",
-      "Zone classification for every space",
-      "Document current risks and gaps",
+      "Room-by-room walkthrough of your site",
+      "With your consent, photos and a recording of the site",
+      "Note current risks and gaps against your industry's rules",
     ],
   },
   {
     number: "03",
     name: "Wrap",
-    tagline: "Your compliance plan",
+    tagline: "Your personalised proposal",
     Icon: FileCheck,
     points: [
-      "Written compliance report — yours to keep",
-      "Fixed-price cleaning proposal",
+      "Written, personalised proposal with a fixed price",
+      "Written compliance report, included in the proposal",
       "First clean free, no lock-in contract",
     ],
   },
@@ -70,9 +69,9 @@ export default function ComplianceProcess() {
             className="text-3xl md:text-4xl lg:text-[42px] font-bold leading-[1.1] text-white"
             style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
           >
-            The free RACGP GP4.1
+            The free site
             <br />
-            compliance walkthrough
+            walkthrough
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 8 }}
@@ -81,8 +80,8 @@ export default function ComplianceProcess() {
             transition={{ duration: 0.4, delay: 0.16 }}
             className="mt-4 text-white/55 text-base leading-relaxed max-w-lg"
           >
-            Three focused phases. Thirty minutes. A clear picture of where your
-            practice stands — and a written plan to fix any gaps.
+            Three steps, the same for every kind of site. Your industry page
+            covers the rules that apply to you.
           </motion.p>
         </div>
 
