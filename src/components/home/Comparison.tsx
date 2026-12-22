@@ -4,13 +4,13 @@ import { motion } from "framer-motion";
 import { Check, X } from "lucide-react";
 
 const rows = [
-  { point: "Colour-coded zones so bathroom equipment never touches a treatment room", zenith: true, typical: false },
-  { point: "TGA-approved hospital-grade disinfectants in clinical areas", zenith: true, typical: false },
+  { point: "Colour-coded equipment so bathroom tools never touch a kitchen, desk or treatment room", zenith: true, typical: false },
+  { point: "TGA-approved disinfectants, hospital grade in clinical areas", zenith: true, typical: false },
   { point: "Photo-documented checklist after every single clean", zenith: true, typical: false },
-  { point: "Monthly compliance report, ready for your accreditation file", zenith: true, typical: false },
-  { point: "Cleaned to your standard — RACGP, NSQHS, ADA or NATA", zenith: true, typical: false },
+  { point: "Monthly report, ready for your records or your auditor", zenith: true, typical: false },
+  { point: "Cleaned to your industry's rules, from RACGP to childcare standards", zenith: true, typical: false },
   { point: "The same trained team every visit — no agency rotation", zenith: true, typical: false },
-  { point: "After-hours scheduling around your patients", zenith: true, typical: "sometimes" },
+  { point: "After-hours scheduling around your staff and customers", zenith: true, typical: "sometimes" },
   { point: "Floors mopped and bins emptied", zenith: true, typical: true },
 ];
 
@@ -37,7 +37,7 @@ export default function Comparison() {
             className="text-3xl md:text-4xl lg:text-[42px] font-bold leading-[1.1]"
             style={{ color: "#0D1F3C", fontFamily: "var(--font-playfair), Georgia, serif" }}
           >
-            A cleaner, or a compliance partner?
+            A cleaner you can actually check on
           </motion.h2>
         </div>
 

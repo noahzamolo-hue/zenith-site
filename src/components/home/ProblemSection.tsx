@@ -13,22 +13,22 @@ const pains = [
   {
     Icon: XCircle,
     title: "Promises not kept",
-    body: "Contractors say they clean to standard, but there's no documentation, no audit trail, and no accountability.",
+    body: "No checklist, no photos, no way to check.",
   },
   {
     Icon: FileX,
     title: "Accreditation exposure",
-    body: "RACGP, NSQHS, ADA or NATA — whichever standard governs your practice, a cleaning gap with no evidence puts your accreditation at risk.",
+    body: "For clinics, a gap with no records puts accreditation at risk.",
   },
   {
     Icon: AlertTriangle,
     title: "Inconsistent service",
-    body: "Staff turnover in commercial cleaning is brutal. The person who showed up for the quote is rarely the one cleaning your rooms.",
+    body: "A different cleaner every few weeks.",
   },
   {
     Icon: Clock,
     title: "No after-hours reliability",
-    body: "Your clinic needs cleaning outside patient hours. Generic contractors treat evening and weekend cleans as optional.",
+    body: "Evening and weekend cleans treated as optional.",
   },
 ];
 
@@ -61,10 +61,8 @@ export default function ProblemSection() {
                 fontFamily: "var(--font-playfair), Georgia, serif",
               }}
             >
-              Most cleaning contractors
-              <br />
-              weren&apos;t built for
-              <span style={{ color: "#2A7FBC" }}> medical settings</span>
+              Most cleaners can&apos;t
+              <span style={{ color: "#2A7FBC" }}> prove the work was done</span>
             </motion.h2>
             <motion.p
               variants={fadeUp}
@@ -75,12 +73,8 @@ export default function ProblemSection() {
               className="text-base leading-relaxed mb-10"
               style={{ color: "#6B7A8D" }}
             >
-              A general commercial cleaner might do a perfectly acceptable job in
-              an office. But a healthcare practice isn't an office — it&apos;s a
-              clinical environment with accreditation obligations, infection
-              control protocols, and patients who depend on you getting it right.
-              And every vertical — GP, dental, allied health, day surgery,
-              pathology — answers to its own governing body.
+              Standards slip, crews change, and nobody can show what was cleaned.
+              In a clinic, that can also cost you accreditation.
             </motion.p>
 
             <div className="grid sm:grid-cols-2 gap-5">
@@ -149,13 +143,11 @@ export default function ProblemSection() {
                   fontFamily: "var(--font-playfair), Georgia, serif",
                 }}
               >
-                When your accreditor asks to see cleaning records, a verbal
-                &quot;we clean regularly&quot; isn&apos;t enough.
+                &quot;We clean regularly&quot; isn&apos;t proof.
               </p>
               <p className="text-sm leading-relaxed" style={{ color: "#6B7A8D" }}>
-                A spotless practice with no documentation can still fail its
-                infection-control criteria. The gap most contractors leave
-                isn&apos;t dirt — it&apos;s the paper trail your review depends on.
+                A photo checklist after every clean shows what was done, room by
+                room. For clinics and childcare, it&apos;s also the record auditors ask for.
               </p>
 
               <div
@@ -169,9 +161,9 @@ export default function ProblemSection() {
                   The Zenith difference
                 </p>
                 {[
-                  "Photo-documented compliance checklist after every clean",
-                  "Named contact — same team, every visit",
-                  "Service schedule cross-referenced to your accreditation standard",
+                  "Photo checklist after every clean",
+                  "Same team every visit, with a named contact",
+                  "Scope matched to your industry's rules",
                 ].map((point) => (
                   <div key={point} className="flex gap-2.5 items-start mb-2.5">
                     <div

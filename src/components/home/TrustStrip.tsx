@@ -1,10 +1,10 @@
 import { Shield, CheckCircle, Award, Layers, MapPin } from "lucide-react";
 
 const markers = [
-  { Icon: Shield, label: "RACGP GP4.1 Compliant" },
+  { Icon: Shield, label: "Healthcare-Grade Standards" },
   { Icon: CheckCircle, label: "TGA-Approved Products" },
   { Icon: Award, label: "$20M Public Liability" },
-  { Icon: Layers, label: "Colour-Coded Zone System" },
+  { Icon: Layers, label: "Photo Checklist Every Clean" },
   { Icon: MapPin, label: "Adelaide Local Team" },
 ];
 

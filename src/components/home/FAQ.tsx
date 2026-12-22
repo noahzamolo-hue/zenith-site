@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, Minus } from 'lucide-react'
-import { faqs } from '@/lib/faqs'
+import { homeFaqs as faqs } from '@/lib/faqs'
 
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(null)
@@ -24,10 +24,10 @@ export default function FAQ() {
               className="text-3xl md:text-4xl font-bold leading-[1.1] mb-5"
               style={{ color: '#0D1F3C', fontFamily: 'var(--font-playfair), Georgia, serif' }}
             >
-              Questions practice managers ask us
+              Common questions
             </h2>
             <p className="text-base leading-relaxed mb-8" style={{ color: '#6B7A8D' }}>
-              Everything you need to know before booking a walkthrough. Don't see your question?
+              Everything you need to know before booking a walkthrough. Don&apos;t see your question?
             </p>
             <a
               href="/contact"
