@@ -136,11 +136,12 @@ export default function Page() {
         </li>
         <li>
           <strong style={strong}>More time on high-touch points.</strong> Door handles, switches, taps, counters and
-          shared equipment are wiped every visit, not only when they look dirty.
+          shared equipment get regular disinfection, not only a wipe when they look dirty.
         </li>
         <li>
-          <strong style={strong}>Trained, consistent staff.</strong> The same team cleans your site each visit and is
-          trained before their first shift, which costs more than a rotating roster.
+          <strong style={strong}>Trained, consistent staff.</strong> The same team cleans your site each visit, and
+          cleaners placed in clinics are trained in infection control before their first shift. That costs more than a
+          rotating roster.
         </li>
         <li>
           <strong style={strong}>Proof of every clean.</strong> A photo checklist after each visit shows what was done,
@@ -149,9 +150,9 @@ export default function Page() {
       </ul>
 
       <p>
-        For a clinic this is what accreditation asks for. For an office, gym or childcare centre it means fewer
-        complaints, fewer missed areas and a clean you can check. A cheaper hourly rate often costs more once you
-        count the call-backs and the time spent chasing a cleaner.
+        For a clinic this is what accreditation asks for. For an office, gym or childcare centre it means a written
+        scope and a clean you can check. A cheaper hourly rate can cost more once you count the call-backs and the
+        time spent chasing a cleaner.
       </p>
 
       <h2 className="text-2xl md:text-3xl font-bold pt-4" style={h2Style}>
