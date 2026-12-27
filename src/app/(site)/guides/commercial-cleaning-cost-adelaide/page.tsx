@@ -6,9 +6,9 @@ import { getGuideBySlug } from '@/lib/guides'
 const guide = getGuideBySlug('commercial-cleaning-cost-adelaide')!
 
 export const metadata: Metadata = {
-  title: { absolute: 'Commercial & Office Cleaning Cost Adelaide (2026) | Zenith' },
+  title: { absolute: 'Commercial Cleaning Rates Adelaide 2026: Hourly and Monthly Prices' },
   description:
-    'Commercial and office cleaning costs in Adelaide for 2026: typical prices by the hour, square metre and month, what moves the price, and how to compare quotes.',
+    'Commercial and office cleaning rates in Adelaide for 2026: typical hourly rates, prices per square metre and monthly costs, what moves the price, and how to compare quotes.',
   alternates: { canonical: `https://zenithfacilitymanagement.com.au/guides/${guide.slug}` },
   openGraph: { title: guide.title, description: guide.description, type: 'article' },
 }
@@ -30,7 +30,7 @@ export default function Page() {
       </p>
 
       <h2 className="text-2xl md:text-3xl font-bold pt-4" style={h2Style}>
-        Commercial cleaning cost in Adelaide in 2026
+        Commercial cleaning rates in Adelaide in 2026: per hour and per square metre
       </h2>
 
       <p>
@@ -121,6 +121,41 @@ export default function Page() {
       </p>
 
       <h2 className="text-2xl md:text-3xl font-bold pt-4" style={h2Style}>
+        Why healthcare-grade cleaning costs more
+      </h2>
+
+      <p>
+        A healthcare-grade clean usually sits at the top of the ranges above, closer to the medical and specialised
+        rates than to a basic office clean. The extra cost is in the time and the checks, not the products:
+      </p>
+
+      <ul className="list-disc pl-6 space-y-3">
+        <li>
+          <strong style={strong}>Colour-coded equipment.</strong> Separate cloths, mops and buckets for bathrooms,
+          kitchens and work areas, so nothing moves from a toilet to a desk.
+        </li>
+        <li>
+          <strong style={strong}>More time on high-touch points.</strong> Door handles, switches, taps, counters and
+          shared equipment get regular disinfection, not only a wipe when they look dirty.
+        </li>
+        <li>
+          <strong style={strong}>Trained, consistent staff.</strong> The same team cleans your site each visit, and
+          cleaners placed in clinics are trained in infection control before their first shift. That costs more than a
+          rotating roster.
+        </li>
+        <li>
+          <strong style={strong}>Proof of every clean.</strong> A photo checklist after each visit shows what was done,
+          so you are not relying on a sign-in sheet.
+        </li>
+      </ul>
+
+      <p>
+        For a clinic this is what accreditation asks for. For an office, gym or childcare centre it means a written
+        scope and a clean you can check. A cheaper hourly rate can cost more once you count the call-backs and the
+        time spent chasing a cleaner.
+      </p>
+
+      <h2 className="text-2xl md:text-3xl font-bold pt-4" style={h2Style}>
         How to compare two quotes fairly
       </h2>
 
@@ -142,7 +177,15 @@ export default function Page() {
         <Link href="/commercial-cleaning" style={link}>
           commercial cleaning in Adelaide
         </Link>{' '}
-        covers what a regular commercial clean includes and the questions worth asking any cleaner.
+        covers what a regular commercial clean includes, and our guide to{' '}
+        <Link href="/cleaning-companies-adelaide" style={link}>
+          choosing between cleaning companies in Adelaide
+        </Link>{' '}
+        lists the questions worth asking any cleaner. If you manage several sites, see how we work with{' '}
+        <Link href="/facility-management-adelaide" style={link}>
+          facility managers in Adelaide
+        </Link>
+        .
       </p>
 
       <h2 className="text-2xl md:text-3xl font-bold pt-4" style={h2Style}>

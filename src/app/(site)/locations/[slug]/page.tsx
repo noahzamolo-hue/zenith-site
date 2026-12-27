@@ -243,6 +243,21 @@ export default async function LocationPage({ params }: Props) {
               </Link>
             ))}
           </div>
+          <p className="text-sm leading-relaxed mt-8" style={{ color: '#4A5568' }}>
+            Running a larger multi-room practice? See our page on{' '}
+            <Link href="/services/medical-centre" className="font-semibold underline" style={{ color: '#2A7FBC' }}>
+              medical centre cleaning in Adelaide
+            </Link>
+            . Not a clinic? Zenith is also an{' '}
+            <Link href="/cleaning-companies-adelaide" className="font-semibold underline" style={{ color: '#2A7FBC' }}>
+              Adelaide cleaning company for offices, schools, gyms and other businesses
+            </Link>
+            , and we work with{' '}
+            <Link href="/facility-management-adelaide" className="font-semibold underline" style={{ color: '#2A7FBC' }}>
+              facility managers across Adelaide
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

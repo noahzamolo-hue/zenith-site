@@ -76,7 +76,7 @@ export const guides: Guide[] = [
     category: 'Pricing',
     readMinutes: 6,
     datePublished: '2026-12-17',
-    dateModified: '2026-12-17',
+    dateModified: '2026-12-28',
     relatedServices: ['office-cleaning', 'retail-cleaning', 'warehouse-cleaning'],
     audience: 'commercial',
   },

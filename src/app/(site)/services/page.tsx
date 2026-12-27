@@ -403,6 +403,11 @@ export default function ServicesPage() {
             className="text-base text-[#6B7A8D] mb-12 max-w-xl leading-relaxed"
           >
             Every clinic type has different compliance requirements. Click yours to see exactly what we do and how we document it.
+            Running a multi-room practice? Start with{" "}
+            <Link href="/services/medical-centre" className="font-semibold underline text-[#2A7FBC]">
+              medical centre cleaning in Adelaide
+            </Link>
+            .
           </motion.p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
