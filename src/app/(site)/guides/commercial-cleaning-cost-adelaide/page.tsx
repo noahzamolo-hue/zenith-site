@@ -121,6 +121,40 @@ export default function Page() {
       </p>
 
       <h2 className="text-2xl md:text-3xl font-bold pt-4" style={h2Style}>
+        Why healthcare-grade cleaning costs more
+      </h2>
+
+      <p>
+        A healthcare-grade clean usually sits at the top of the ranges above, closer to the medical and specialised
+        rates than to a basic office clean. The extra cost is in the time and the checks, not the products:
+      </p>
+
+      <ul className="list-disc pl-6 space-y-3">
+        <li>
+          <strong style={strong}>Colour-coded equipment.</strong> Separate cloths, mops and buckets for bathrooms,
+          kitchens and work areas, so nothing moves from a toilet to a desk.
+        </li>
+        <li>
+          <strong style={strong}>More time on high-touch points.</strong> Door handles, switches, taps, counters and
+          shared equipment are wiped every visit, not only when they look dirty.
+        </li>
+        <li>
+          <strong style={strong}>Trained, consistent staff.</strong> The same team cleans your site each visit and is
+          trained before their first shift, which costs more than a rotating roster.
+        </li>
+        <li>
+          <strong style={strong}>Proof of every clean.</strong> A photo checklist after each visit shows what was done,
+          so you are not relying on a sign-in sheet.
+        </li>
+      </ul>
+
+      <p>
+        For a clinic this is what accreditation asks for. For an office, gym or childcare centre it means fewer
+        complaints, fewer missed areas and a clean you can check. A cheaper hourly rate often costs more once you
+        count the call-backs and the time spent chasing a cleaner.
+      </p>
+
+      <h2 className="text-2xl md:text-3xl font-bold pt-4" style={h2Style}>
         How to compare two quotes fairly
       </h2>
 
