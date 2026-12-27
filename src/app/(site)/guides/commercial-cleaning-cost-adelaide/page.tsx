@@ -6,9 +6,9 @@ import { getGuideBySlug } from '@/lib/guides'
 const guide = getGuideBySlug('commercial-cleaning-cost-adelaide')!
 
 export const metadata: Metadata = {
-  title: { absolute: 'Commercial & Office Cleaning Cost Adelaide (2026) | Zenith' },
+  title: { absolute: 'Commercial Cleaning Rates Adelaide 2026: From $37 an Hour | Zenith' },
   description:
-    'Commercial and office cleaning costs in Adelaide for 2026: typical prices by the hour, square metre and month, what moves the price, and how to compare quotes.',
+    'Commercial and office cleaning prices in Adelaide for 2026: $37 to $56 an hour, $2.20 to $5.16 per square metre a month, typical monthly costs and how to compare quotes.',
   alternates: { canonical: `https://zenithfacilitymanagement.com.au/guides/${guide.slug}` },
   openGraph: { title: guide.title, description: guide.description, type: 'article' },
 }
@@ -30,7 +30,7 @@ export default function Page() {
       </p>
 
       <h2 className="text-2xl md:text-3xl font-bold pt-4" style={h2Style}>
-        Commercial cleaning cost in Adelaide in 2026
+        Commercial cleaning rates in Adelaide in 2026: per hour and per square metre
       </h2>
 
       <p>
@@ -142,7 +142,15 @@ export default function Page() {
         <Link href="/commercial-cleaning" style={link}>
           commercial cleaning in Adelaide
         </Link>{' '}
-        covers what a regular commercial clean includes and the questions worth asking any cleaner.
+        covers what a regular commercial clean includes, and our guide to{' '}
+        <Link href="/cleaning-companies-adelaide" style={link}>
+          choosing between cleaning companies in Adelaide
+        </Link>{' '}
+        lists the questions worth asking any cleaner. If you manage several sites, see how we work with{' '}
+        <Link href="/facility-management-adelaide" style={link}>
+          facility managers in Adelaide
+        </Link>
+        .
       </p>
 
       <h2 className="text-2xl md:text-3xl font-bold pt-4" style={h2Style}>

@@ -81,6 +81,10 @@ export default function SectorTiles() {
           <Link href="/cleaning-companies-adelaide" className="font-semibold underline underline-offset-2" style={{ color: "#2A7FBC" }}>
             cleaning companies in Adelaide
           </Link>
+          . Managing a building or several sites? See our{" "}
+          <Link href="/facility-management-adelaide" className="font-semibold underline underline-offset-2" style={{ color: "#2A7FBC" }}>
+            facility management cleaning in Adelaide
+          </Link>
           .
         </p>
       </div>

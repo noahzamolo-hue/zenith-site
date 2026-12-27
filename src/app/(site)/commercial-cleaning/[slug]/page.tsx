@@ -276,6 +276,20 @@ export default async function VerticalPage({ params }: Props) {
             >
               Medical and clinic cleaning
             </Link>
+            <Link
+              href="/cleaning-companies-adelaide"
+              className="text-sm px-4 py-2 rounded-full"
+              style={{ backgroundColor: '#F7F9FC', border: '1px solid rgba(13,31,60,0.12)', color: '#0D1F3C' }}
+            >
+              Cleaning companies Adelaide
+            </Link>
+            <Link
+              href="/facility-management-adelaide"
+              className="text-sm px-4 py-2 rounded-full"
+              style={{ backgroundColor: '#F7F9FC', border: '1px solid rgba(13,31,60,0.12)', color: '#0D1F3C' }}
+            >
+              Facility management Adelaide
+            </Link>
           </div>
         </div>
       </section>
