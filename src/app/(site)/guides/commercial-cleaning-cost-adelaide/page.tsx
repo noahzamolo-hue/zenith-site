@@ -6,9 +6,9 @@ import { getGuideBySlug } from '@/lib/guides'
 const guide = getGuideBySlug('commercial-cleaning-cost-adelaide')!
 
 export const metadata: Metadata = {
-  title: { absolute: 'Commercial Cleaning Rates Adelaide 2026: From $37 an Hour | Zenith' },
+  title: { absolute: 'Commercial Cleaning Rates Adelaide 2026: Hourly and Monthly Prices' },
   description:
-    'Commercial and office cleaning prices in Adelaide for 2026: $37 to $56 an hour, $2.20 to $5.16 per square metre a month, typical monthly costs and how to compare quotes.',
+    'Commercial and office cleaning rates in Adelaide for 2026: typical hourly rates, prices per square metre and monthly costs, what moves the price, and how to compare quotes.',
   alternates: { canonical: `https://zenithfacilitymanagement.com.au/guides/${guide.slug}` },
   openGraph: { title: guide.title, description: guide.description, type: 'article' },
 }
